@@ -1,43 +1,43 @@
 # Gestor de Eventos
 
-App mobile (PWA) para quem produz eventos: agenda mensal/anual, cadastro e edição direta de eventos, controle de gastos por categoria e painel comparativo entre períodos.
+App (PWA) para quem produz eventos: agenda, valor fechado e gastos por evento, checklist, Modo Dia D para o dia do evento e painel financeiro comparando períodos.
 
-## O que já funciona
+**No ar:** <https://design-performance.github.io/gestordeeventos/> (landing) · [`/app.html`](https://design-performance.github.io/gestordeeventos/app.html) (app)
 
-- **Agenda** — visões de Mês, Semana, Ano e Lista. Toque num dia vazio cria evento; segurar e arrastar um evento muda a data; cores por tipo; dias bloqueados.
-- **Ano** — 12 mini-meses com contagem de eventos e barra de ocupação.
-- **Edição direta no card** — nome, tipo, status, data, hora, local, cliente, convidados, equipe, orçamento, fornecedores, anexos, notas e checklist.
-- **Financeiro** — lançamento de gastos por categoria (Buffet, Estrutura, Som & Luz, Equipe, Marketing, Deslocamento, Outros), total automático, % do orçamento e alerta de estouro.
-- **Painel** — KPIs com variação, gráfico ano a ano, comparação livre entre quaisquer dois meses ou anos, "Onde o dinheiro foi", custo médio por evento e por convidado, mix de tipos, alertas e próximos eventos.
+## Como funciona
 
-## Rodar localmente
-
-```bash
-npx serve .
-```
-
-Abra o endereço mostrado no terminal. Em celular, use "Adicionar à tela de início" para instalar como app.
-
-## Publicar
-
-**GitHub Pages** — Settings → Pages → Source: `main` / root. O app fica em `https://<org>.github.io/gestordeeventos/`.
-
-**Vercel** — importe o repositório, sem build step, output directory = raiz.
-
-## Estado atual
-
-Protótipo de produto: os dados são gerados em memória (2025–2026) e não persistem. Próximos passos para virar produto vendável:
-
-1. **Contas e login** — Supabase Auth (e-mail/senha + Google).
-2. **Dados na nuvem** — Postgres com tabelas `eventos`, `gastos`, `tarefas`, `usuarios`, `assinaturas`; RLS obrigatório para isolar dados por usuário.
-3. **Cobrança** — Asaas (Pix/cartão/boleto) ou Stripe; teste de 14 dias sem cartão, planos mensal e anual.
-4. **Telas faltantes** — cadastro/login, onboarding, planos, paywall, minha conta, convidar equipe, exportar relatório em PDF.
+- **Dados do usuário ficam no aparelho** (localStorage), salvos automaticamente a cada alteração. Backup opcional no Google Drive do próprio usuário (pasta reservada do app, escopo `drive.appdata`), com junção automática entre aparelhos: por evento vale a versão mais recente e as exclusões viajam junto.
+- **Conta e acesso** passam pelo Worker na Cloudflare (`ge-entrar`, `ge-login-token`, `ge-validate`): link mágico por e-mail, código pessoal `GE-XXXXXX`, teste de 7 dias, limite de 3 aparelhos. O app só confia no que o servidor diz: não existe licença gerada no aparelho.
+- **Pagamento** pelos links do Asaas (anual e mensal). O webhook do Worker libera o plano pelo e-mail do pagador; o app confere sozinho enquanto a tela de planos está aberta.
+- **Sem IA.** O Worker é compartilhado com o Briefly (que usa Gemini), mas nenhuma rota do Gestor chama IA.
+- **Instalável e offline:** `manifest.webmanifest` + `service-worker.js` (páginas: rede primeiro; resto: cache).
 
 ## Estrutura
 
-| Arquivo | Papel |
+| Caminho | O que é |
 | --- | --- |
-| `index.html` | App |
-| `manifest.webmanifest` | Metadados PWA (nome, ícones, cor) |
-| `service-worker.js` | Cache offline |
-| `icon-192.png`, `icon-512.png` | Ícones de instalação |
+| `index.html`, `app.html`, `termos.html`, `privacidade.html` | Páginas publicadas (pacotes exportados do Claude Design — **não edite à mão**) |
+| `src/app.logic.js` | Lógica do app (classe `Component`) |
+| `src/app.template.html` | Template HTML do app (com o marcador `/*@@LOGIC@@*/`) |
+| `src/landing.*`, `src/legal.logic.js`, `src/termos.template.html`, `src/privacidade.template.html` | Landing e páginas legais |
+| `src/legal.data.js` | Textos de Termos e Privacidade — fonte única, usada pelo app e pelas páginas |
+| `tools/build.py` | Injeta `src/` nos pacotes publicados |
+| `manifest.webmanifest`, `service-worker.js`, `icone-*.png` | PWA |
+
+## Editar e publicar
+
+```bash
+# 1. edite os arquivos em src/
+# 2. monte as páginas
+python3 tools/build.py
+# 3. teste local (o service worker exige localhost)
+python3 -m http.server 8000      # abra http://localhost:8000/app.html
+# 4. troque VERSAO em service-worker.js e VERSAO em src/app.logic.js, monte de novo, faça commit e push na main
+```
+
+O GitHub Pages publica a `main` (raiz) em alguns minutos. Quem já tem o app aberto pega a versão nova na próxima vez que abrir.
+
+## Histórico
+
+- **v18 (27/11/2026)** — revisão completa após teste com 6 perfis de usuário: salvamento automático (antes não salvava), instalação/offline, valores no formato brasileiro, proteção contra dados malformados, fuso horário local, Dia D que nunca trava, acesso decidido só pelo servidor, liberação automática após pagamento, painel com período atual e contas corrigidas, importação .ics com recorrência e eventos de vários dias, desfazer importação/exclusão, confirmação de exclusão, acessibilidade (teclado, leitor de tela, contraste, foco, Esc), tela "Mais" com conta, backup e suporte, textos legais atualizados.
+- v17 (24/10/2026) — versão anterior.

@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="488291ce-ba0f-43d0-b4fb-73ac0ea703b4"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>/* Self-hosted-equivalent @font-face rules, pulled from Google Fonts (latin subset only). */
+
+/* ===== spaceGrotesk ===== */
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("7a8ca779-1e4b-4263-b91f-b6d55163162e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("7a8ca779-1e4b-4263-b91f-b6d55163162e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("7a8ca779-1e4b-4263-b91f-b6d55163162e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ===== plexSans ===== */
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("3a034d0d-3737-41be-a2e9-16e6ce8e9de1") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("adee6266-e7b2-46ae-9653-2eeed813dddf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("adee6266-e7b2-46ae-9653-2eeed813dddf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("adee6266-e7b2-46ae-9653-2eeed813dddf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("adee6266-e7b2-46ae-9653-2eeed813dddf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ===== newsreader ===== */
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("cd6ab8a2-bfc3-4802-b376-5cc4ee3a0b40") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("cd6ab8a2-bfc3-4802-b376-5cc4ee3a0b40") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("cd6ab8a2-bfc3-4802-b376-5cc4ee3a0b40") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ===== plexMono ===== */
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("60039189-3c0b-4b57-877b-8282a46cea15") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("d3261cc2-7009-480f-88d3-453fccfa21dd") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+</style>
+<style>/* Joander Santos — Color tokens
+   Grayscale-led, technical portfolio system with a single high-signal accent. */
+
+:root {
+  /* ---- Base neutrals ---- */
+  --gray-0: #ffffff;
+  --gray-25: #f7f6f3;   /* warm paper — primary light surface */
+  --gray-50: #efeee9;
+  --gray-100: #e2e0da;
+  --gray-200: #cac7bf;
+  --gray-300: #a9a69d;
+  --gray-400: #86837b;
+  --gray-500: #66635c;
+  --gray-600: #4a4844;
+  --gray-700: #322f2c;
+  --gray-800: #1d1b19;
+  --gray-900: #0e0d0c;  /* near-black — primary dark surface */
+  --gray-950: #050505;
+
+  /* ---- Accent: signal orange ---- */
+  --accent-25: #fff1ea;
+  --accent-100: #ffd9c2;
+  --accent-300: #ff9a63;
+  --accent-500: #ff5a1f;  /* primary accent */
+  --accent-600: #e2470f;
+  --accent-700: #b8380c;
+  --accent-900: #5c1c06;
+
+  /* ---- Semantic feedback (minimal, used only in form/system states) ---- */
+  --success-500: #1f8f5f;
+  --success-100: #dcf1e6;
+  --danger-500: #d3401f;
+  --danger-100: #fbe2da;
+
+  /* ---- Semantic aliases ---- */
+  --bg-page: var(--gray-25);
+  --bg-page-inverse: var(--gray-900);
+  --bg-surface: var(--gray-0);
+  --bg-surface-inverse: var(--gray-800);
+  --bg-sunken: var(--gray-50);
+  --bg-overlay: rgba(14, 13, 12, 0.72);
+
+  --border-default: var(--gray-200);
+  --border-strong: var(--gray-900);
+  --border-inverse: rgba(255, 255, 255, 0.16);
+  --border-accent: var(--accent-500);
+
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-500);
+  --text-tertiary: var(--gray-300);
+  --text-inverse: var(--gray-25);
+  --text-inverse-secondary: rgba(247, 246, 243, 0.64);
+  --text-accent: var(--accent-600);
+  --text-on-accent: var(--gray-950);
+
+  --accent-primary: var(--accent-500);
+  --accent-primary-hover: var(--accent-600);
+  --accent-primary-press: var(--accent-700);
+  --accent-tint: var(--accent-25);
+
+  --focus-ring: var(--accent-500);
+}
+</style>
+<style>/* Joander Santos — Typography tokens */
+
+:root {
+  /* ---- Families ---- */
+  --font-display: 'Space Grotesk', 'Arial Narrow', sans-serif;   /* headlines, wordmark, big numerals */
+  --font-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; /* paragraphs, UI copy */
+  --font-eyebrow: 'Newsreader', Georgia, serif;   /* italic serif accent — small labels/eyebrows only */
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace; /* tags, meta, code, timestamps */
+
+  /* ---- Display / headline scale ---- */
+  --text-display-xl: 700 5rem/0.98 var(--font-display);
+  --text-display-lg: 700 3.5rem/1.0 var(--font-display);
+  --text-display-md: 600 2.5rem/1.05 var(--font-display);
+  --text-display-sm: 600 1.5rem/1.15 var(--font-display);
+
+  /* Fluid sizes for the same steps — apply via font-size only, pair with the shorthand above for weight/family/line-height */
+  --size-display-xl: clamp(2.75rem, 2rem + 3.2vw, 5.5rem);
+  --size-display-lg: clamp(2.25rem, 1.7rem + 2.4vw, 4rem);
+  --size-display-md: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+
+  /* ---- Body scale ---- */
+  --text-body-lg: 400 1.25rem/1.55 var(--font-body);
+  --text-body-md: 400 1.0625rem/1.6 var(--font-body);
+  --text-body-sm: 400 0.9375rem/1.55 var(--font-body);
+  --text-body-xs: 400 0.8125rem/1.5 var(--font-body);
+
+  /* ---- Eyebrow / accent italic ---- */
+  --text-eyebrow-md: italic 500 1.125rem/1.3 var(--font-eyebrow);
+  --text-eyebrow-sm: italic 500 0.9375rem/1.3 var(--font-eyebrow);
+
+  /* ---- Mono / label scale ---- */
+  --text-mono-md: 500 0.875rem/1.4 var(--font-mono);
+  --text-mono-sm: 500 0.75rem/1.4 var(--font-mono);
+  --text-label: 500 0.75rem/1 var(--font-mono);
+
+  /* ---- Letter spacing ---- */
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-label: 0.08em;
+}
+</style>
+<style>/* Joander Santos — Spacing, radius, shadow, motion tokens */
+
+:root {
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Shadow (soft, single low-angle light source; no color tint) ---- */
+  --shadow-xs: 0 1px 2px rgba(14, 13, 12, 0.06);
+  --shadow-sm: 0 2px 8px rgba(14, 13, 12, 0.08);
+  --shadow-md: 0 8px 24px rgba(14, 13, 12, 0.10);
+  --shadow-lg: 0 20px 48px rgba(14, 13, 12, 0.14);
+  --shadow-inverse-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  /* ---- Border widths ---- */
+  --border-thin: 1px;
+  --border-thick: 1.5px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --duration-fast: 120ms; /* @kind other */
+  --duration-base: 200ms; /* @kind other */
+  --duration-slow: 420ms; /* @kind other */
+}
+</style>
+<style>/* Self-hosted-equivalent @font-face rules, pulled from Google Fonts (latin subset only). */
+
+/* ===== spaceGrotesk ===== */
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("7a8ca779-1e4b-4263-b91f-b6d55163162e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("7a8ca779-1e4b-4263-b91f-b6d55163162e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("7a8ca779-1e4b-4263-b91f-b6d55163162e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ===== plexSans ===== */
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("3a034d0d-3737-41be-a2e9-16e6ce8e9de1") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("adee6266-e7b2-46ae-9653-2eeed813dddf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("adee6266-e7b2-46ae-9653-2eeed813dddf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("adee6266-e7b2-46ae-9653-2eeed813dddf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("adee6266-e7b2-46ae-9653-2eeed813dddf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ===== newsreader ===== */
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("cd6ab8a2-bfc3-4802-b376-5cc4ee3a0b40") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("cd6ab8a2-bfc3-4802-b376-5cc4ee3a0b40") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("cd6ab8a2-bfc3-4802-b376-5cc4ee3a0b40") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ===== plexMono ===== */
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("60039189-3c0b-4b57-877b-8282a46cea15") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("d3261cc2-7009-480f-88d3-453fccfa21dd") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+
+/* Joander Santos — Color tokens
+   Grayscale-led, technical portfolio system with a single high-signal accent. */
+
+:root {
+  /* ---- Base neutrals ---- */
+  --gray-0: #ffffff;
+  --gray-25: #f7f6f3;   /* warm paper — primary light surface */
+  --gray-50: #efeee9;
+  --gray-100: #e2e0da;
+  --gray-200: #cac7bf;
+  --gray-300: #a9a69d;
+  --gray-400: #86837b;
+  --gray-500: #66635c;
+  --gray-600: #4a4844;
+  --gray-700: #322f2c;
+  --gray-800: #1d1b19;
+  --gray-900: #0e0d0c;  /* near-black — primary dark surface */
+  --gray-950: #050505;
+
+  /* ---- Accent: signal orange ---- */
+  --accent-25: #fff1ea;
+  --accent-100: #ffd9c2;
+  --accent-300: #ff9a63;
+  --accent-500: #ff5a1f;  /* primary accent */
+  --accent-600: #e2470f;
+  --accent-700: #b8380c;
+  --accent-900: #5c1c06;
+
+  /* ---- Semantic feedback (minimal, used only in form/system states) ---- */
+  --success-500: #1f8f5f;
+  --success-100: #dcf1e6;
+  --danger-500: #d3401f;
+  --danger-100: #fbe2da;
+
+  /* ---- Semantic aliases ---- */
+  --bg-page: var(--gray-25);
+  --bg-page-inverse: var(--gray-900);
+  --bg-surface: var(--gray-0);
+  --bg-surface-inverse: var(--gray-800);
+  --bg-sunken: var(--gray-50);
+  --bg-overlay: rgba(14, 13, 12, 0.72);
+
+  --border-default: var(--gray-200);
+  --border-strong: var(--gray-900);
+  --border-inverse: rgba(255, 255, 255, 0.16);
+  --border-accent: var(--accent-500);
+
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-500);
+  --text-tertiary: var(--gray-300);
+  --text-inverse: var(--gray-25);
+  --text-inverse-secondary: rgba(247, 246, 243, 0.64);
+  --text-accent: var(--accent-600);
+  --text-on-accent: var(--gray-950);
+
+  --accent-primary: var(--accent-500);
+  --accent-primary-hover: var(--accent-600);
+  --accent-primary-press: var(--accent-700);
+  --accent-tint: var(--accent-25);
+
+  --focus-ring: var(--accent-500);
+}
+
+/* Joander Santos — Typography tokens */
+
+:root {
+  /* ---- Families ---- */
+  --font-display: 'Space Grotesk', 'Arial Narrow', sans-serif;   /* headlines, wordmark, big numerals */
+  --font-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; /* paragraphs, UI copy */
+  --font-eyebrow: 'Newsreader', Georgia, serif;   /* italic serif accent — small labels/eyebrows only */
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace; /* tags, meta, code, timestamps */
+
+  /* ---- Display / headline scale ---- */
+  --text-display-xl: 700 5rem/0.98 var(--font-display);
+  --text-display-lg: 700 3.5rem/1.0 var(--font-display);
+  --text-display-md: 600 2.5rem/1.05 var(--font-display);
+  --text-display-sm: 600 1.5rem/1.15 var(--font-display);
+
+  /* Fluid sizes for the same steps — apply via font-size only, pair with the shorthand above for weight/family/line-height */
+  --size-display-xl: clamp(2.75rem, 2rem + 3.2vw, 5.5rem);
+  --size-display-lg: clamp(2.25rem, 1.7rem + 2.4vw, 4rem);
+  --size-display-md: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+
+  /* ---- Body scale ---- */
+  --text-body-lg: 400 1.25rem/1.55 var(--font-body);
+  --text-body-md: 400 1.0625rem/1.6 var(--font-body);
+  --text-body-sm: 400 0.9375rem/1.55 var(--font-body);
+  --text-body-xs: 400 0.8125rem/1.5 var(--font-body);
+
+  /* ---- Eyebrow / accent italic ---- */
+  --text-eyebrow-md: italic 500 1.125rem/1.3 var(--font-eyebrow);
+  --text-eyebrow-sm: italic 500 0.9375rem/1.3 var(--font-eyebrow);
+
+  /* ---- Mono / label scale ---- */
+  --text-mono-md: 500 0.875rem/1.4 var(--font-mono);
+  --text-mono-sm: 500 0.75rem/1.4 var(--font-mono);
+  --text-label: 500 0.75rem/1 var(--font-mono);
+
+  /* ---- Letter spacing ---- */
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-label: 0.08em;
+}
+
+/* Joander Santos — Spacing, radius, shadow, motion tokens */
+
+:root {
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Shadow (soft, single low-angle light source; no color tint) ---- */
+  --shadow-xs: 0 1px 2px rgba(14, 13, 12, 0.06);
+  --shadow-sm: 0 2px 8px rgba(14, 13, 12, 0.08);
+  --shadow-md: 0 8px 24px rgba(14, 13, 12, 0.10);
+  --shadow-lg: 0 20px 48px rgba(14, 13, 12, 0.14);
+  --shadow-inverse-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  /* ---- Border widths ---- */
+  --border-thin: 1px;
+  --border-thick: 1.5px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --duration-fast: 120ms; /* @kind other */
+  --duration-base: 200ms; /* @kind other */
+  --duration-slow: 420ms; /* @kind other */
+}
+
+</style>
+<script src="9938c1f8-b1e5-4a5f-8b66-9a478c21af99"></script>
+<style>
+  html, body { margin: 0; height: 100%; overflow-x: clip; max-width: 100vw; overscroll-behavior-x: none; }
+  input, select, textarea { font-size: 16px; max-width: 100%; box-sizing: border-box; }
+  img, svg, iframe { max-width: 100%; }
+  [data-root] { box-sizing: border-box; overflow-x: hidden; }
+  body > div, body > div > div, x-dc, x-dc > div { width: 100%; min-width: 0; }
+  body { background: var(--gray-25); font-family: "IBM Plex Sans", sans-serif; display: flex; justify-content: center; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  a { color: var(--accent-600); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--accent-700); }
+  input, select, textarea, button { font-family: inherit; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-600); outline-offset: 1px; }
+  button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible, a:focus-visible { outline: 3px solid var(--accent-600) !important; outline-offset: 2px !important; }
+  [data-dd] button:focus-visible, [data-dd] input:focus-visible { outline: 3px solid #ffffff !important; }
+  @media (hover: none) { *::-webkit-scrollbar { width: 0; height: 0; } }
+  @keyframes ddPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  /* Campos: nunca passam da borda do card e têm borda visível (contraste 3:1) */
+  [data-root] label { min-width: 0; }
+  [data-root] label > input, [data-root] label > select, [data-root] label > textarea, [data-root] label > div { width: 100%; min-width: 0; box-sizing: border-box; }
+  [data-root] input:not([type="file"]), [data-root] select, [data-root] textarea { border-color: #8f8c84 !important; }
+  [data-root] input[data-plain] { border: none !important; border-bottom: 1px dashed transparent !important; border-radius: 0; }
+  [data-root] input[data-plain]:focus { border-bottom-color: #8f8c84 !important; }
+  [data-root] input::placeholder, [data-root] textarea::placeholder { color: #6e6b64; }
+  [data-dd] input { border-color: rgba(247,246,243,.45) !important; color-scheme: dark; }
+  [data-dd] input::placeholder { color: rgba(247,246,243,.6); }
+  [data-chip] { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  [data-day] { user-select: none; -webkit-user-select: none; }
+
+  /* Cabeçalho que quebra linha em vez de sair da tela (texto grande, celular deitado) */
+  [data-hdr] { flex-wrap: wrap; }
+  [data-modos] { flex-wrap: wrap; }
+  [data-modos] > button { flex: 1 1 64px !important; }
+  @media (max-height: 520px) {
+    [data-root] [data-hdr-titulo] { font-size: 20px !important; }
+    [data-day] { height: 40px !important; }
+  }
+
+  /* Tablet e desktop */
+  @media (min-width: 760px) {
+    [data-root] { max-width: none !important; width: 100% !important; }
+    [data-scroll] { padding: 0 28px 120px !important; }
+    [data-topo] { padding-left: 28px !important; padding-right: 28px !important; }
+    [data-cards] { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px !important; align-items: start; }
+    [data-cards] > [data-cards-head] { grid-column: 1 / -1; }
+    [data-modos] > button { flex: 0 1 140px !important; }
+    [data-day] { height: 76px !important; }
+    [data-tabs] { padding-left: max(30px, calc(50% - 300px)) !important; padding-right: max(30px, calc(50% - 300px)) !important; }
+    [data-dash-grid] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px !important; align-items: start; }
+    [data-dash-grid] > [data-full] { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1100px) {
+    [data-scroll] { padding: 0 40px 80px !important; }
+    [data-agenda-grid] { display: grid !important; grid-template-columns: minmax(0, 1.35fr) minmax(380px, 1fr); gap: 28px; align-items: start; }
+    [data-cards] { grid-template-columns: 1fr !important; margin-top: 0 !important; max-height: calc(100dvh - 230px); overflow-y: auto; padding-right: 4px; }
+    [data-day] { height: 92px !important; }
+    [data-root] { max-width: 1440px !important; margin: 0 auto; }
+    [data-topo] { padding-left: 40px !important; padding-right: 40px !important; }
+    [data-dash-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-root] [data-chip] { font-size: 10.5px !important; height: 18px !important; }
+  }
+  /* Entrada: no desktop vira duas colunas */
+  @media (min-width: 900px) {
+    [data-auth] { flex-direction: row !important; }
+    [data-auth] > div:first-child { flex: 1 1 50% !important; border-radius: 0 !important; display: flex; flex-direction: column; justify-content: center; padding: 64px clamp(40px, 6vw, 96px) !important; }
+    [data-auth-titulo] { font-size: 44px !important; }
+    [data-auth-sub] { font-size: 16px !important; max-width: 420px !important; }
+    [data-login] { flex: 1 1 50% !important; overflow-y: auto; justify-content: center; padding: 48px clamp(32px, 5vw, 80px) !important; }
+    [data-login] > * { max-width: 460px !important; width: 100%; margin-left: auto; margin-right: auto; }
+  }
+  [data-login] { box-sizing: border-box; min-width: 0; }
+  [data-login] > * { max-width: 100%; }
+  /* Folhas (bottom sheets) roláveis em telas baixas */
+  [data-folha] { max-height: 92%; overflow-y: auto; overscroll-behavior: contain; width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; }
+  @media (min-width: 700px) { [data-folha] { border-radius: 28px !important; margin-bottom: 24px !important; } }
+  @media (max-width: 370px) { [data-root] [data-hdr-titulo] { font-size: 21px !important; } [data-root] header { padding-left: 14px !important; padding-right: 14px !important; } [data-scroll] { padding-left: 14px !important; padding-right: 14px !important; } }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eventos">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+  /* Gestor de Eventos — cor de destaque verde-água completa (o design system base é laranja) */
+  :root {
+    --accent-25: #e9f6f4; --accent-100: #c3ebe5; --accent-300: #5fcdbd; --accent-500: #12a594;
+    --accent-600: #0b7d70; --accent-700: #08655b; --accent-900: #033b35;
+    --focus-ring: #0b7d70;
+    --success-500: #17704a; --danger-500: #a8311a;
+  }
+  :focus-visible { outline: 3px solid #0b7d70 !important; outline-offset: 2px !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</helmet>
+
+<div data-root="1" style="{{ accentStyle }} width: 100%; max-width: 520px; height: 100dvh; max-height: 100dvh; background: var(--gray-25); overflow: hidden; display: flex; flex-direction: column; position: relative; color: var(--text-primary); touch-action: manipulation;">
+
+  <header data-main="1" data-topo="1" style="flex: none; padding: max(12px, env(safe-area-inset-top)) 20px 10px;">
+    <div data-hdr="1" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 12px;">
+      <div style="min-width: 0;">
+        <div style="font-family: Newsreader, serif; font-style: italic; font-size: 15px; color: var(--accent-700); line-height: 1;">{{ eyebrow }}</div>
+        <h1 data-hdr-titulo="1" aria-live="polite" style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; text-transform: capitalize;">{{ headline }}</h1>
+      </div>
+      <div style="display: flex; gap: 6px; flex: none; padding-bottom: 2px; align-items: center;">
+        <sc-if value="{{ verHoje }}">
+          <button sc-camel-on-click="{{ onHoje }}" aria-label="Voltar para hoje" style="height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--gray-300); background: var(--gray-0); font-size: 13px; font-weight: 600; color: var(--gray-700); cursor: pointer;">Hoje</button>
+        </sc-if>
+        <button sc-camel-on-click="{{ onPrev }}" aria-label="{{ prevAria }}" title="{{ prevAria }}" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--gray-300); background: var(--gray-0); display: grid; place-items: center; cursor: pointer; color: var(--gray-700);">
+          <svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button sc-camel-on-click="{{ onNext }}" aria-label="{{ nextAria }}" title="{{ nextAria }}" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--gray-300); background: var(--gray-0); display: grid; place-items: center; cursor: pointer; color: var(--gray-700);">
+          <svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main data-main="1" data-scroll="1" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 20px 150px;">
+
+    <sc-if value="{{ backupPausado }}">
+      <div role="status" style="margin: 0 0 10px; padding: 10px 10px 10px 15px; border-radius: 16px; background: var(--danger-100); color: var(--danger-500); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <span style="font-size: 13px; font-weight: 600; line-height: 1.35;">Backup no Google Drive pausado. Suas alterações estão salvas neste aparelho.</span>
+        <button sc-camel-on-click="{{ onReconectar }}" style="flex: none; border: none; border-radius: 999px; padding: 9px 14px; background: var(--gray-900); color: var(--gray-25); font-size: 12.5px; font-weight: 700; cursor: pointer;">Reconectar</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ faixa }}">
+      <div style="margin: 0 0 10px; padding: 8px 8px 8px 15px; border-radius: 999px; background: {{ faixaBg }}; color: {{ faixaFg }}; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <span style="font-size: 13px; font-weight: 600; line-height: 1.3;">{{ faixaTexto }}</span>
+        <button sc-camel-on-click="{{ onVerPlanos }}" style="flex: none; border: none; border-radius: 999px; padding: 10px 16px; background: {{ faixaBtnBg }}; color: {{ faixaBtnFg }}; font-size: 12.5px; font-weight: 700; cursor: pointer;">{{ faixaCta }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ tabAgenda }}" hint-placeholder-val="{{ true }}">
+      <div data-modos="1" data-tour="modos" role="group" aria-label="Modo de visualização da agenda" style="display: flex; gap: 6px; padding: 2px 0 12px;">
+        <sc-for list="{{ modes }}" as="mo" hint-placeholder-count="4">
+          <button sc-camel-on-click="{{ mo.onPick }}" aria-pressed="{{ mo.pressed }}" style="flex: 1; min-height: 40px; padding: 8px 0; border-radius: 999px; border: 1px solid {{ mo.bd }}; background: {{ mo.bg }}; color: {{ mo.fg }}; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 160ms;">{{ mo.label }}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <div data-agenda-grid="1">
+      <sc-if value="{{ showMonth }}" hint-placeholder-val="{{ true }}">
+        <div data-tour="cal">
+          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 6px;">
+            <sc-for list="{{ weekdays }}" as="wd" hint-placeholder-count="7">
+              <div title="{{ wd.nome }}" style="text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-500);">{{ wd.l }}</div>
+            </sc-for>
+          </div>
+          <div role="group" aria-label="Calendário do mês. Use as setas do teclado para trocar de dia e Enter para abrir ou criar." style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;">
+            <sc-for list="{{ days }}" as="day" hint-placeholder-count="35">
+              <div data-day="{{ day.iso }}" role="button" sc-camel-tab-index="{{ day.tab }}" aria-label="{{ day.aria }}" aria-current="{{ day.atual }}" sc-camel-on-click="{{ day.onTap }}" sc-camel-on-key-down="{{ day.onKey }}" style="height: 56px; border-radius: 12px; padding: 4px 3px 3px; background: {{ day.bg }}; border: {{ day.bw }} solid {{ day.bd }}; opacity: {{ day.op }}; cursor: pointer; display: flex; flex-direction: column; gap: 2px; overflow: hidden; box-sizing: border-box;">
+                <div aria-hidden="true" style="font-size: 12px; font-weight: 600; text-align: center; color: {{ day.numColor }}; line-height: 1.1;">{{ day.num }}</div>
+                <sc-for list="{{ day.chips }}" as="ch" hint-placeholder-count="1">
+                  <div data-chip="1" aria-hidden="true" sc-camel-on-pointer-down="{{ ch.onDown }}" style="height: 16px; border-radius: 4px; background: {{ ch.color }}; opacity: {{ ch.op }}; display: flex; align-items: center; padding: 0 3px; font-size: 9.5px; font-weight: 700; color: #fff; letter-spacing: 0.01em; overflow: hidden; white-space: nowrap; cursor: grab;">{{ ch.short }}</div>
+                </sc-for>
+                <sc-if value="{{ day.more }}">
+                  <div aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--gray-600); text-align: center;">{{ day.moreLabel }}</div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px 12px; margin-top: 12px; flex-wrap: wrap;">
+            <sc-for list="{{ legend }}" as="lg" hint-placeholder-count="7">
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 999px; background: {{ lg.c }};"></span>
+                <span style="font-size: 11.5px; color: var(--gray-600);">{{ lg.k }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showYear }}" hint-placeholder-val="{{ true }}">
+        <div data-tour="cal">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px;">
+            <sc-for list="{{ months }}" as="mm" hint-placeholder-count="12">
+              <div role="button" sc-camel-tab-index="0" aria-label="{{ mm.aria }}" sc-camel-on-click="{{ mm.onOpen }}" sc-camel-on-key-down="{{ mm.onKey }}" style="background: var(--gray-0); border: 1px solid {{ mm.bd }}; border-radius: 14px; padding: 8px 7px 9px; cursor: pointer; box-shadow: var(--shadow-xs);">
+                <div aria-hidden="true" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px;">
+                  <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px;">{{ mm.label }}</span>
+                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: {{ mm.countColor }};">{{ mm.count }}</span>
+                </div>
+                <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.5px;">
+                  <sc-for list="{{ mm.cells }}" as="c" hint-placeholder-count="35">
+                    <div style="height: 9px; border-radius: 2px; background: {{ c.bg }};"></div>
+                  </sc-for>
+                </div>
+                <div aria-hidden="true" style="margin-top: 6px; height: 3px; border-radius: 999px; background: var(--gray-100); overflow: hidden;">
+                  <div style="height: 3px; width: {{ mm.load }}; background: var(--accent-600);"></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 14px; font-size: 12.5px; color: var(--gray-600); line-height: 1.5;">Toque em um mês para abrir a agenda. Os quadrinhos mostram os dias com evento (mais escuro: 2 ou mais) e a barra, a ocupação do mês.</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showCards }}" hint-placeholder-val="{{ true }}">
+        <section data-cards="1" data-tour="cards" aria-label="Eventos" style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;">
+          <div data-cards-head="1" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 16px;">
+            <h2 aria-live="polite" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-600); line-height: 1.5;">{{ cardsTitle }}</h2>
+            <button sc-camel-on-click="{{ onNew }}" aria-label="{{ novoLabel }}" style="border: none; background: none; padding: 10px 4px; font-size: 13px; font-weight: 700; color: var(--accent-700); cursor: pointer;">+ Novo</button>
+          </div>
+
+          <sc-if value="{{ cardsEmpty }}">
+            <div style="border: 1px dashed var(--gray-300); border-radius: 20px; padding: 22px 18px; text-align: center;">
+              <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.5;">Nenhum evento aqui.<br>Toque em <strong style="color: var(--accent-700);">+ Novo</strong> ou num dia vazio do calendário.</div>
+            </div>
+          </sc-if>
+
+          <sc-for list="{{ cards }}" as="ev" hint-placeholder-count="2">
+            <article aria-label="{{ ev.nome }}" style="background: var(--gray-0); border: 1px solid {{ ev.bd }}; border-radius: 20px; box-shadow: var(--shadow-sm); overflow: hidden; animation: riseIn 240ms cubic-bezier(0.16,1,0.3,1) both;">
+              <div aria-hidden="true" style="height: 4px; background: {{ ev.color }};"></div>
+
+              <sc-if value="{{ ev.reading }}" hint-placeholder-val="{{ true }}">
+                <div style="padding: 13px 15px 14px;">
+                  <div style="display: flex; justify-content: space-between; gap: 10px; align-items: flex-start;">
+                    <div role="button" sc-camel-tab-index="0" aria-label="{{ ev.ariaAbrir }}" sc-camel-on-click="{{ ev.onEdit }}" sc-camel-on-key-down="{{ ev.onEditKey }}" style="min-width: 0; flex: 1; cursor: pointer;">
+                      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: {{ ev.color }}; font-weight: 600;">{{ ev.tipo }}</div>
+                      <h3 style="margin: 3px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; line-height: 1.25; text-wrap: pretty; overflow-wrap: anywhere;">{{ ev.nome }}</h3>
+                      <div style="font-size: 13px; color: var(--gray-600); margin-top: 4px; overflow-wrap: anywhere;">{{ ev.metaLine }}</div>
+                    </div>
+                    <div style="display: flex; gap: 6px; flex: none;">
+                      <button sc-camel-on-click="{{ ev.onEdit }}" aria-label="{{ ev.ariaEditar }}" title="Editar" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--gray-300); background: var(--gray-0); display: grid; place-items: center; cursor: pointer; color: var(--gray-700);">
+                        <svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                      </button>
+                      <button sc-camel-on-click="{{ ev.onRelatorio }}" aria-label="{{ ev.ariaPdf }}" title="Relatório em PDF" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--gray-300); background: var(--gray-0); display: grid; place-items: center; cursor: pointer; color: var(--gray-700);">
+                        <svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 11px;">
+                    <span style="padding: 4px 10px; border-radius: 999px; background: {{ ev.statusBg }}; color: {{ ev.statusFg }}; font-size: 12px; font-weight: 600; white-space: nowrap;">{{ ev.status }}</span>
+                    <sc-if value="{{ ev.temConv }}">
+                      <span style="padding: 4px 10px; border-radius: 999px; background: var(--gray-50); color: var(--gray-700); font-size: 12px; white-space: nowrap;">{{ ev.convLabel }}</span>
+                    </sc-if>
+                    <sc-if value="{{ ev.taskPending }}">
+                      <span style="padding: 4px 10px; border-radius: 999px; background: var(--accent-25); color: var(--accent-900); font-size: 12px; font-weight: 600; white-space: nowrap;">{{ ev.taskLabel }}</span>
+                    </sc-if>
+                  </div>
+                  <sc-if value="{{ ev.ehHoje }}">
+                    <button sc-camel-on-click="{{ ev.onDiaD }}" style="margin-top: 11px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14px; font-weight: 700; cursor: pointer;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-500); animation: ddPulse 1.4s ease-in-out infinite;"></span>{{ ev.diaDLabel }}</button>
+                  </sc-if>
+                  <sc-if value="{{ ev.showBudget }}">
+                    <div style="margin-top: 11px;">
+                      <div style="display: flex; justify-content: space-between; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px;">
+                        <span style="color: {{ ev.custoColor }}; font-weight: 600;">{{ ev.custoLabel }} gastos</span>
+                        <span style="color: var(--gray-600);">de {{ ev.orcLabel }}</span>
+                      </div>
+                      <div aria-hidden="true" style="height: 6px; margin-top: 4px; border-radius: 999px; background: var(--gray-100); overflow: hidden;">
+                        <div style="height: 6px; width: {{ ev.gastoPct }}; background: {{ ev.custoColor }}; border-radius: 999px;"></div>
+                      </div>
+                      <sc-if value="{{ ev.gastoEstouro }}"><div style="font-size: 12px; font-weight: 600; color: var(--danger-500); margin-top: 4px;">Gastos acima do valor fechado</div></sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ ev.editing }}">
+                <div style="padding: 12px 15px 15px; background: var(--gray-25);">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px;">
+                    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-600);">Editando · salva sozinho</span>
+                    <button sc-camel-on-click="{{ ev.onDone }}" style="padding: 10px 18px; border-radius: 999px; border: none; background: var(--gray-900); color: var(--gray-25); font-size: 13px; font-weight: 700; cursor: pointer;">Pronto</button>
+                  </div>
+                  <input value="{{ ev.nome }}" sc-camel-on-change="{{ ev.chNome }}" placeholder="Nome do evento" aria-label="Nome do evento" style="width: 100%; box-sizing: border-box; border: none; border-bottom: 1.5px solid var(--gray-300); background: none; padding: 4px 0 7px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; color: var(--text-primary);">
+                  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 12px;">
+                    <label style="display: flex; flex-direction: column; gap: 4px;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Tipo</span>
+                      <sc-raw-select value="{{ ev.tipo }}" sc-camel-on-change="{{ ev.chTipo }}" style="border: 1.5px solid {{ ev.tipoDestaque }}; border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                        <sc-for list="{{ typeOptions }}" as="t" hint-placeholder-count="7">
+                          <option value="{{ t.k }}">{{ t.k }}</option>
+                        </sc-for>
+                      </sc-raw-select>
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Status</span>
+                      <sc-raw-select value="{{ ev.status }}" sc-camel-on-change="{{ ev.chStatus }}" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                        <sc-for list="{{ statusOptions }}" as="s" hint-placeholder-count="4">
+                          <option value="{{ s.k }}">{{ s.k }}</option>
+                        </sc-for>
+                      </sc-raw-select>
+                    </label>
+                    <sc-if value="{{ ev.tipoDica }}">
+                      <div style="grid-column: span 2; font-size: 12.5px; color: var(--accent-900); background: var(--accent-25); border-radius: 10px; padding: 8px 10px; line-height: 1.4;">Escolha o tipo (casamento, show…) para o evento ganhar cor e roteiro próprios.</div>
+                    </sc-if>
+                    <label style="display: flex; flex-direction: column; gap: 4px;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Data</span>
+                      <input type="date" value="{{ ev.data }}" sc-camel-on-change="{{ ev.chData }}" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Horário</span>
+                      <input type="time" value="{{ ev.hora }}" sc-camel-on-change="{{ ev.chHora }}" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px; grid-column: span 2;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Termina em (se durar mais de um dia)</span>
+                      <input type="date" value="{{ ev.ate }}" sc-camel-on-change="{{ ev.chAte }}" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px; grid-column: span 2;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Local</span>
+                      <input value="{{ ev.local }}" sc-camel-on-change="{{ ev.chLocal }}" placeholder="Onde acontece" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px; grid-column: span 2;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Cliente</span>
+                      <input value="{{ ev.cliente }}" sc-camel-on-change="{{ ev.chCliente }}" placeholder="Quem contratou" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Convidados</span>
+                      <input inputmode="numeric" value="{{ ev.convidados }}" sc-camel-on-change="{{ ev.chConv }}" placeholder="0" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Equipe</span>
+                      <input value="{{ ev.equipe }}" sc-camel-on-change="{{ ev.chEquipe }}" placeholder="Quem trabalha" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <sc-if value="{{ showMoney }}" hint-placeholder-val="{{ true }}">
+                      <label style="display: flex; flex-direction: column; gap: 4px;">
+                        <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Valor fechado (R$)</span>
+                        <input inputmode="decimal" value="{{ ev.orcamento }}" sc-camel-on-change="{{ ev.chOrc }}" placeholder="0,00" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;">
+                        <span style="font-size: 11.5px; color: var(--gray-600);">{{ ev.orcFmt }} · o que o cliente paga</span>
+                      </label>
+                    </sc-if>
+                    <sc-if value="{{ showMoney }}" hint-placeholder-val="{{ true }}">
+                      <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Gasto total</span>
+                        <div aria-live="polite" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-50); padding: 9px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; color: {{ ev.custoColor }};">{{ ev.custoLabel }}</div>
+                      </div>
+                    </sc-if>
+                    <label style="display: flex; flex-direction: column; gap: 4px; grid-column: span 2;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Fornecedores</span>
+                      <input value="{{ ev.fornecedores }}" sc-camel-on-change="{{ ev.chForn }}" placeholder="Separados por vírgula" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px; grid-column: span 2;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Anexos / links</span>
+                      <input value="{{ ev.links }}" sc-camel-on-change="{{ ev.chLinks }}" placeholder="Contrato, proposta, pasta..." style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 4px; grid-column: span 2;">
+                      <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Notas</span>
+                      <textarea value="{{ ev.notas }}" sc-camel-on-change="{{ ev.chNotas }}" rows="3" placeholder="Observações" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; resize: vertical; color: var(--text-primary);"></textarea>
+                    </label>
+                  </div>
+
+                  <sc-if value="{{ ev.temSug }}">
+                    <div style="margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--gray-900); color: var(--gray-25); display: flex; flex-direction: column; gap: 10px;">
+                      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+                        <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; color: var(--accent-300);">Quanto eu preciso cobrar?</span>
+                        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(247,246,243,.75); white-space: nowrap;">{{ ev.sugBase }}</span>
+                      </div>
+                      <sc-if value="{{ ev.sugOk }}">
+                        <div style="font-size: 13px; line-height: 1.5; color: rgba(247,246,243,.85); text-wrap: pretty;">{{ ev.sugTexto }}</div>
+                        <div role="group" aria-label="Margem desejada sobre o preço" style="display: flex; gap: 6px;">
+                          <sc-for list="{{ ev.sugMargens }}" as="mg"><button sc-camel-on-click="{{ mg.pick }}" aria-pressed="{{ mg.pressed }}" style="flex: 1; padding: 9px 0; border-radius: 999px; border: 1px solid {{ mg.bd }}; background: {{ mg.bg }}; color: {{ mg.fg }}; font-size: 12px; font-weight: 600; cursor: pointer;">{{ mg.label }}</button></sc-for>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; flex-wrap: wrap;">
+                          <div style="display: flex; flex-direction: column; gap: 2px;">
+                            <span style="font-size: 11.5px; color: rgba(247,246,243,.75);">Cobre no mínimo</span>
+                            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em;">{{ ev.sugPreco }}</span>
+                          </div>
+                          <button sc-camel-on-click="{{ ev.onUsarSug }}" style="flex: none; padding: 11px 15px; border: none; border-radius: 999px; background: var(--accent-500); color: var(--gray-950); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;">Usar como valor fechado</button>
+                        </div>
+                        <sc-if value="{{ ev.sugAlerta }}"><div style="font-size: 12.5px; line-height: 1.45; padding: 8px 10px; border-radius: 10px; background: rgba(211,64,31,.25); color: #ffd0c2;">{{ ev.sugAlertaTxt }}</div></sc-if>
+                      </sc-if>
+                      <sc-if value="{{ ev.sugSemBase }}"><div style="font-size: 13px; line-height: 1.5; color: rgba(247,246,243,.85);">Ainda não há 3 eventos parecidos já realizados com gastos lançados. Quanto mais eventos você registrar com os gastos, mais certeira fica a sugestão.</div></sc-if>
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ showMoney }}" hint-placeholder-val="{{ true }}">
+                    <div style="margin-top: 16px; padding: 12px; border-radius: 14px; background: var(--gray-0); border: 1px solid var(--border-default);">
+                      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 8px; flex-wrap: wrap;">
+                        <h4 style="margin: 0; font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Gastos do evento</h4>
+                        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: {{ ev.custoColor }}; white-space: nowrap;">{{ ev.gastoRatio }}</span>
+                      </div>
+                      <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <sc-for list="{{ ev.gastos }}" as="g" hint-placeholder-count="3">
+                          <div style="display: flex; gap: 6px; align-items: center;">
+                            <sc-raw-select value="{{ g.cat }}" sc-camel-on-change="{{ g.onCat }}" aria-label="{{ g.catRotulo }}" style="flex: 1; min-width: 0; border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                              <sc-for list="{{ gastoCats }}" as="gc" hint-placeholder-count="7">
+                                <option value="{{ gc.k }}">{{ gc.k }}</option>
+                              </sc-for>
+                            </sc-raw-select>
+                            <input inputmode="decimal" value="{{ g.v }}" sc-camel-on-change="{{ g.onVal }}" aria-label="{{ g.rotulo }}" placeholder="R$ 0,00" style="width: 112px; flex: none; text-align: right; font-family: 'IBM Plex Mono', monospace; border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                            <button sc-camel-on-click="{{ g.onRemove }}" aria-label="{{ g.rmLabel }}" title="Remover" style="flex: none; width: 36px; height: 36px; border: none; border-radius: 999px; background: none; color: var(--gray-600); font-size: 20px; line-height: 1; cursor: pointer;"><span aria-hidden="true">×</span></button>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <button sc-camel-on-click="{{ ev.onAddGasto }}" style="margin-top: 8px; border: 1px dashed var(--gray-400); background: none; border-radius: 999px; padding: 9px 14px; font-size: 13px; color: var(--gray-700); cursor: pointer;">+ Adicionar gasto</button>
+                      <div aria-hidden="true" style="margin-top: 11px; height: 8px; border-radius: 999px; background: var(--gray-50); overflow: hidden; display: flex; gap: 1px;">
+                        <sc-for list="{{ ev.gastoBars }}" as="gb" hint-placeholder-count="3">
+                          <div style="width: {{ gb.w }}; background: {{ gb.c }};"></div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <div style="margin-top: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
+                      <h4 style="margin: 0; font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Cronograma do dia</h4>
+                      <button sc-camel-on-click="{{ ev.onDiaD }}" style="border: none; background: var(--gray-900); color: var(--gray-25); border-radius: 999px; padding: 9px 13px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;">▶ Modo Dia D</button>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                      <sc-for list="{{ ev.crono }}" as="cr" hint-placeholder-count="2">
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                          <input type="time" value="{{ cr.h }}" sc-camel-on-change="{{ cr.onHora }}" aria-label="{{ cr.horaRotulo }}" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 8px; font-size: 14px; color: var(--text-primary); width: 100px; flex: none; font-family: 'IBM Plex Mono', monospace;">
+                          <input value="{{ cr.t }}" sc-camel-on-change="{{ cr.onTexto }}" aria-label="{{ cr.textoRotulo }}" placeholder="Etapa" style="border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary); flex: 1; min-width: 0;">
+                          <button sc-camel-on-click="{{ cr.onRemove }}" aria-label="{{ cr.rmLabel }}" title="Remover" style="flex: none; width: 36px; height: 36px; border: none; border-radius: 999px; background: none; color: var(--gray-600); font-size: 20px; line-height: 1; cursor: pointer;"><span aria-hidden="true">×</span></button>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+                      <button sc-camel-on-click="{{ ev.onAddCrono }}" style="border: 1px dashed var(--gray-400); background: none; border-radius: 999px; padding: 9px 14px; font-size: 13px; color: var(--gray-700); cursor: pointer;">+ Etapa</button>
+                      <sc-if value="{{ ev.cronoVazio }}"><button sc-camel-on-click="{{ ev.onRoteiro }}" style="border: 1px solid var(--accent-600); background: var(--accent-25); border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 600; color: var(--accent-900); cursor: pointer;">{{ ev.roteiroLabel }}</button></sc-if>
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 14px;">
+                    <h4 style="margin: 0 0 6px; font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Checklist</h4>
+                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                      <sc-for list="{{ ev.checklist }}" as="tk" hint-placeholder-count="3">
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                          <button role="checkbox" aria-checked="{{ tk.checked }}" aria-label="{{ tk.ariaCheck }}" sc-camel-on-click="{{ tk.onToggle }}" style="width: 40px; height: 40px; flex: none; border: none; background: none; padding: 0; display: grid; place-items: center; cursor: pointer;">
+                            <span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid {{ tk.bd }}; background: {{ tk.bg }}; display: grid; place-items: center; color: #fff; box-sizing: border-box;">
+                              <svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{ tk.tickOp }};"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                          </button>
+                          <input data-plain="1" value="{{ tk.t }}" sc-camel-on-change="{{ tk.onText }}" aria-label="{{ tk.textoRotulo }}" placeholder="Nova tarefa" style="flex: 1; min-width: 0; background: none; padding: 8px 0; font-size: 14px; color: {{ tk.fg }}; text-decoration: {{ tk.deco }};">
+                          <button sc-camel-on-click="{{ tk.onRemove }}" aria-label="{{ tk.rmLabel }}" title="Remover" style="flex: none; width: 36px; height: 36px; border: none; border-radius: 999px; background: none; color: var(--gray-600); font-size: 20px; line-height: 1; cursor: pointer;"><span aria-hidden="true">×</span></button>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <button sc-camel-on-click="{{ ev.onAddTask }}" style="margin-top: 8px; border: 1px dashed var(--gray-400); background: none; border-radius: 999px; padding: 9px 14px; font-size: 13px; color: var(--gray-700); cursor: pointer;">+ Adicionar tarefa</button>
+                  </div>
+
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--gray-100);">
+                    <button sc-camel-on-click="{{ ev.onDelete }}" style="border: 1px solid var(--danger-100); background: none; border-radius: 999px; padding: 10px 14px; color: var(--danger-500); font-size: 13px; font-weight: 600; cursor: pointer;">Excluir evento</button>
+                    <button sc-camel-on-click="{{ ev.onDuplicate }}" style="border: 1px solid var(--gray-300); background: none; border-radius: 999px; padding: 10px 14px; color: var(--gray-700); font-size: 13px; cursor: pointer;">Duplicar como modelo</button>
+                  </div>
+                </div>
+              </sc-if>
+            </article>
+          </sc-for>
+        </section>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ tabDash }}">
+      <div data-dash-grid="1" style="display: flex; flex-direction: column; gap: 14px;">
+        <div data-full="1" role="group" aria-label="Período do painel" style="display: flex; gap: 6px;">
+          <sc-for list="{{ periods }}" as="p" hint-placeholder-count="2">
+            <button sc-camel-on-click="{{ p.onPick }}" aria-pressed="{{ p.pressed }}" style="flex: 1; min-height: 40px; padding: 9px 0; border-radius: 999px; border: 1px solid {{ p.bd }}; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 13px; font-weight: 600; cursor: pointer;">{{ p.label }}</button>
+          </sc-for>
+        </div>
+
+        <div data-full="1" style="background: var(--gray-0); border: 1px solid var(--border-default); border-radius: 18px; padding: 12px; box-shadow: var(--shadow-xs); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px;">
+          <sc-for list="{{ cmpPickers }}" as="p" hint-placeholder-count="2">
+            <label style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">
+                <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{ p.dot }}; flex: none;"></span>{{ p.label }}
+              </span>
+              <sc-raw-select value="{{ p.value }}" sc-camel-on-change="{{ p.onChange }}" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 8px; background: var(--gray-0); padding: 9px 8px; font-size: 14px; color: var(--text-primary);">
+                <sc-for list="{{ p.options }}" as="o" hint-placeholder-count="12">
+                  <option value="{{ o.v }}">{{ o.l }}</option>
+                </sc-for>
+              </sc-raw-select>
+            </label>
+          </sc-for>
+        </div>
+
+        <div data-full="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+            <div style="background: {{ k.bg }}; border: 1px solid {{ k.bd }}; border-radius: 18px; padding: 13px 14px 14px; box-shadow: var(--shadow-xs);">
+              <h3 style="margin: 0; font-weight: 500; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: {{ k.labelColor }};">{{ k.label }}</h3>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: -0.02em; margin-top: 6px; color: {{ k.fg }};">{{ k.value }}</div>
+              <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px; flex-wrap: wrap;">
+                <span style="font-size: 12px; font-weight: 700; color: {{ k.deltaColor }};">{{ k.delta }}</span>
+                <span style="font-size: 11.5px; color: {{ k.subColor }};">{{ k.sub }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <section style="background: var(--gray-0); border: 1px solid var(--border-default); border-radius: 22px; padding: 15px 15px 17px; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+            <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px;">{{ chartTitle }}</h2>
+            <div style="display: flex; gap: 10px;">
+              <span style="display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--gray-600);"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 2px; background: var(--accent-500);"></span>{{ serieA }}</span>
+              <span style="display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--gray-600);"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 2px; background: var(--gray-300);"></span>{{ serieB }}</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 3px; height: 110px; margin-top: 14px;">
+            <sc-for list="{{ bars }}" as="b" hint-placeholder-count="12">
+              <div role="button" sc-camel-tab-index="0" aria-label="{{ b.aria }}" title="{{ b.titulo }}" sc-camel-on-click="{{ b.onPick }}" sc-camel-on-key-down="{{ b.onKey }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;">
+                <div aria-hidden="true" style="width: 100%; height: 88px; display: flex; align-items: flex-end; justify-content: center; gap: 1.5px;">
+                  <div style="width: 42%; height: {{ b.hB }}; min-height: 2px; background: var(--gray-300); border-radius: 2px 2px 0 0;"></div>
+                  <div style="width: 42%; height: {{ b.hA }}; min-height: 2px; background: {{ b.colorA }}; border-radius: 2px 2px 0 0;"></div>
+                </div>
+                <div aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: {{ b.labelColor }};">{{ b.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section style="background: var(--gray-0); border: 1px solid var(--border-default); border-radius: 22px; padding: 15px; box-shadow: var(--shadow-sm);">
+          <h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px;">{{ cmpTitle }}</h2>
+          <div style="display: flex; flex-direction: column; gap: 11px;">
+            <sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="4">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
+                  <span style="font-size: 13px; color: var(--gray-700);">{{ r.label }}</span>
+                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px;"><strong style="font-weight: 600;">{{ r.a }}</strong> <span style="color: var(--gray-600);">/ {{ r.b }}</span> <span style="color: {{ r.deltaColor }}; font-weight: 700;">{{ r.delta }}</span></span>
+                </div>
+                <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 2px;">
+                  <div style="height: 6px; border-radius: 999px; background: var(--gray-50); overflow: hidden;"><div style="height: 6px; width: {{ r.pctA }}; background: var(--accent-500); border-radius: 999px;"></div></div>
+                  <div style="height: 6px; border-radius: 999px; background: var(--gray-50); overflow: hidden;"><div style="height: 6px; width: {{ r.pctB }}; background: var(--gray-300); border-radius: 999px;"></div></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section style="background: var(--gray-0); border: 1px solid var(--border-default); border-radius: 22px; padding: 15px; box-shadow: var(--shadow-sm);">
+          <h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px;">Tipos de evento</h2>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <sc-for list="{{ mix }}" as="m" hint-placeholder-count="6">
+              <div style="display: flex; align-items: center; gap: 9px;">
+                <span style="width: 84px; flex: none; font-size: 12.5px; color: var(--gray-700);">{{ m.k }}</span>
+                <div aria-hidden="true" style="flex: 1; height: 9px; border-radius: 999px; background: var(--gray-50); overflow: hidden;">
+                  <div style="height: 9px; width: {{ m.w }}; background: {{ m.c }}; border-radius: 999px;"></div>
+                </div>
+                <span style="width: 26px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--gray-700);">{{ m.n }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <sc-if value="{{ showMoney }}">
+          <section style="background: var(--gray-0); border: 1px solid var(--border-default); border-radius: 22px; padding: 15px; box-shadow: var(--shadow-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+              <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px;">Onde o dinheiro foi</h2>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--gray-600);">{{ cmpTitle }}</span>
+            </div>
+            <sc-if value="{{ catsEmpty }}">
+              <div style="font-size: 13px; color: var(--gray-600);">Nenhum gasto lançado neste período.</div>
+            </sc-if>
+            <div style="display: flex; flex-direction: column; gap: 9px;">
+              <sc-for list="{{ cats }}" as="ct" hint-placeholder-count="5">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 8px;">
+                    <span style="font-size: 12.5px; color: var(--gray-700);">{{ ct.k }}</span>
+                    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap;"><strong style="font-weight: 600;">{{ ct.v }}</strong> <span style="color: var(--gray-600);">{{ ct.share }}</span></span>
+                  </div>
+                  <div aria-hidden="true" style="height: 8px; border-radius: 999px; background: var(--gray-50); overflow: hidden;">
+                    <div style="height: 8px; width: {{ ct.w }}; background: {{ ct.c }}; border-radius: 999px;"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--gray-100); flex-wrap: wrap;">
+              <div style="flex: 1; min-width: 120px;">
+                <div style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Custo médio / evento</div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; margin-top: 3px;">{{ ticket }}</div>
+              </div>
+              <div style="flex: 1; min-width: 120px;">
+                <div style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Custo / convidado</div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; margin-top: 3px;">{{ perGuest }}</div>
+              </div>
+              <div style="flex-basis: 100%; font-size: 11.5px; color: var(--gray-600);">Médias calculadas {{ ticketSub }} (cancelados ficam de fora).</div>
+            </div>
+          </section>
+        </sc-if>
+
+        <section style="background: var(--gray-900); border-radius: 22px; padding: 16px; color: var(--text-inverse);">
+          <h2 style="margin: 0; font-weight: 400; font-family: Newsreader, serif; font-style: italic; font-size: 15px; color: var(--accent-300);">Precisa de atenção</h2>
+          <sc-if value="{{ alertsEmpty }}">
+            <div style="font-size: 13.5px; color: rgba(247,246,243,.85); margin-top: 10px; line-height: 1.5;">Tudo em dia. Nenhum evento futuro sem confirmação, com gasto estourado ou com muitas tarefas abertas.</div>
+          </sc-if>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
+            <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="3">
+              <div role="button" sc-camel-tab-index="0" sc-camel-on-click="{{ a.onOpen }}" sc-camel-on-key-down="{{ a.onKey }}" style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 6px 0;">
+                <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: var(--accent-500); flex: none; margin-top: 5px;"></span>
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; line-height: 1.3;">{{ a.t }}</div>
+                  <div style="font-size: 12.5px; color: rgba(247,246,243,.8); margin-top: 2px;">{{ a.sub }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section style="background: var(--gray-0); border: 1px solid var(--border-default); border-radius: 22px; padding: 15px; box-shadow: var(--shadow-sm);">
+          <h2 style="margin: 0 0 11px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px;">Próximos eventos</h2>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="4">
+              <div role="button" sc-camel-tab-index="0" aria-label="{{ u.aria }}" sc-camel-on-click="{{ u.onOpen }}" sc-camel-on-key-down="{{ u.onKey }}" style="display: flex; gap: 11px; align-items: center; cursor: pointer; padding: 4px 0;">
+                <div aria-hidden="true" style="width: 44px; flex: none; text-align: center; border-radius: 10px; background: var(--gray-25); border: 1px solid var(--border-default); padding: 5px 0;">
+                  <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; line-height: 1;">{{ u.d }}</div>
+                  <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; color: var(--gray-600); margin-top: 2px;">{{ u.m }}</div>
+                </div>
+                <div style="min-width: 0; flex: 1;">
+                  <div style="font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ u.nome }}</div>
+                  <div style="font-size: 12.5px; color: var(--gray-600); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ u.sub }}</div>
+                </div>
+                <span aria-hidden="true" style="width: 4px; height: 26px; border-radius: 999px; background: {{ u.color }}; flex: none;"></span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{ dragging }}">
+    <div aria-hidden="true" style="position: fixed; left: {{ ghost.x }}; top: {{ ghost.y }}; transform: translate(-50%, -140%); padding: 6px 12px; border-radius: 999px; background: {{ ghost.color }}; color: #fff; font-size: 12px; font-weight: 600; box-shadow: var(--shadow-lg); pointer-events: none; z-index: 60; white-space: nowrap;">{{ ghost.label }}</div>
+  </sc-if>
+  <sc-if value="{{ dragging }}">
+    <div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 96px; padding: 10px 14px; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 13px; text-align: center; z-index: 55; pointer-events: none;">Solte em outro dia para mudar a data</div>
+  </sc-if>
+
+  <div role="status" aria-live="polite" style="position: absolute; left: 20px; right: 20px; bottom: 96px; z-index: 50; pointer-events: none;">
+    <sc-if value="{{ toast }}">
+      <div style="pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 22px; background: var(--gray-900); color: var(--gray-25); box-shadow: var(--shadow-lg); animation: riseIn 200ms ease both;">
+        <span style="font-size: 13.5px; line-height: 1.35;">{{ toastText }}</span>
+        <sc-if value="{{ toastUndo }}">
+          <button sc-camel-on-click="{{ onUndo }}" style="flex: none; border: none; background: var(--accent-500); color: var(--gray-950); border-radius: 999px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer;">Desfazer</button>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ fabVisivel }}">
+    <button data-main="1" sc-camel-on-click="{{ onNew }}" aria-label="{{ novoLabel }}" title="Novo evento" style="position: absolute; right: 20px; bottom: 96px; width: 56px; height: 56px; border-radius: 999px; border: none; background: var(--accent-500); color: var(--gray-950); box-shadow: 0 10px 24px color-mix(in srgb, var(--accent-500) 40%, transparent); display: grid; place-items: center; cursor: pointer; z-index: 40;">
+      <svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+  </sc-if>
+
+  <nav data-main="1" data-tabs="1" data-tour="tabs" aria-label="Seções" style="flex: none; border-top: 1px solid var(--border-default); background: rgba(247,246,243,0.96); backdrop-filter: blur(8px); display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 6px 20px calc(6px + env(safe-area-inset-bottom));">
+    <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
+      <button sc-camel-on-click="{{ tb.onPick }}" aria-current="{{ tb.atual }}" style="border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 48px; padding: 6px 0; cursor: pointer; color: {{ tb.fg }};">
+        <sc-if value="{{ tb.isCal }}" hint-placeholder-val="{{ true }}">
+          <svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M3 9h18M8 3v3M16 3v3"></path></svg>
+        </sc-if>
+        <sc-if value="{{ tb.isDash }}">
+          <svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+        </sc-if>
+        <sc-if value="{{ tb.isMais }}">
+          <svg data-tour="mais" aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
+        </sc-if>
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.01em;">{{ tb.label }}</span>
+      </button>
+    </sc-for>
+  </nav>
+
+  <!-- ================= camadas (só a de cima recebe foco; Esc fecha) ================= -->
+
+  <sc-if value="{{ ddAberto }}" hint-placeholder-val="{{ false }}">
+    <div data-ov="dd" data-z="85" data-dd="1" role="dialog" aria-modal="true" aria-label="Modo Dia D" style="position: absolute; inset: 0; z-index: 85; background: #0e0d0c; color: #f7f6f3; display: flex; flex-direction: column; overflow: hidden;">
+      <div style="flex: none; padding: max(18px, env(safe-area-inset-top)) 18px 14px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid rgba(247,246,243,.12);">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <span style="display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: {{ dd.pillBg }}; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap;"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #ffffff; animation: ddPulse 1.4s ease-in-out infinite;"></span>{{ dd.pill }}</span>
+          <span aria-label="Agora são {{ dd.agora }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; letter-spacing: -0.02em;">{{ dd.agora }}</span>
+          <button sc-camel-on-click="{{ onFecharDD }}" aria-label="Fechar o Modo Dia D" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(247,246,243,.35); background: none; color: #f7f6f3; font-size: 20px; cursor: pointer;"><span aria-hidden="true">×</span></button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 3px;">
+          <span style="font-family: Newsreader, serif; font-style: italic; font-size: 15px; color: rgba(247,246,243,.75);">Modo Dia D</span>
+          <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; outline: none;">{{ dd.nome }}</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div aria-live="polite" style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: rgba(247,246,243,.8);"><span>{{ dd.prog }}</span><span style="color: {{ dd.atrasoCor }}; font-weight: 600;">{{ dd.atrasoTxt }}</span></div>
+          <div aria-hidden="true" style="height: 6px; border-radius: 999px; background: rgba(247,246,243,.15); overflow: hidden;"><div style="height: 100%; width: {{ dd.pct }}; background: var(--accent-500); border-radius: 999px; transition: width 500ms cubic-bezier(.2,.8,.2,1);"></div></div>
+        </div>
+      </div>
+
+      <div style="flex: 1; overflow-y: auto; overflow-x: hidden; padding: 16px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px;">
+        <sc-if value="{{ dd.temAgora }}">
+          <div style="padding: 18px; border-radius: 22px; background: var(--accent-500); color: #0e0d0c; display: flex; flex-direction: column; gap: 12px; animation: riseIn 300ms both;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;">{{ dd.agoraRotulo }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 700;">{{ dd.agoraHora }}</span>
+            </div>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.03em; line-height: 1.1; text-wrap: pretty;">{{ dd.agoraTitulo }}</span>
+            <sc-if value="{{ dd.temProx }}"><span style="font-size: 13px; opacity: .85;">Depois: {{ dd.proxTxt }}</span></sc-if>
+            <button sc-camel-on-click="{{ dd.onFeito }}" style="width: 100%; padding: 16px 0; border: none; border-radius: 999px; background: #0e0d0c; color: #f7f6f3; font-size: 16px; font-weight: 700; cursor: pointer;">✓ Feito</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ dd.tudoFeito }}">
+          <div style="padding: 22px; border-radius: 22px; background: #1d1b19; text-align: center; display: flex; flex-direction: column; gap: 6px; animation: riseIn 300ms both;">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px;">Evento concluído.</span>
+            <span style="font-size: 14px; color: rgba(247,246,243,.8);">{{ dd.fimTxt }}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ dd.vazio }}">
+          <div style="padding: 20px; border-radius: 22px; background: #1d1b19; display: flex; flex-direction: column; gap: 12px;">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px;">Monte o roteiro do dia</span>
+            <span style="font-size: 14px; line-height: 1.5; color: rgba(247,246,243,.85);">Comece com um roteiro pronto, alinhado ao horário do evento, e ajuste o que precisar.</span>
+            <button sc-camel-on-click="{{ dd.onRoteiro }}" style="padding: 14px 0; border: none; border-radius: 999px; background: var(--accent-500); color: #0e0d0c; font-size: 14px; font-weight: 700; cursor: pointer;">{{ dd.roteiroLabel }}</button>
+          </div>
+        </sc-if>
+
+        <div role="list" aria-label="Etapas do dia" style="display: flex; flex-direction: column;">
+          <sc-for list="{{ dd.itens }}" as="it" hint-placeholder-count="5">
+            <button role="listitem" sc-camel-on-click="{{ it.onToggle }}" aria-label="{{ it.aria }}" aria-pressed="{{ it.pressed }}" style="border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 13px 4px; border-bottom: 1px solid rgba(247,246,243,.1); opacity: {{ it.op }}; width: 100%;">
+              <span aria-hidden="true" style="flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid {{ it.bd }}; background: {{ it.bg }}; color: #0e0d0c; display: grid; place-items: center; font-size: 13px; font-weight: 700; box-sizing: border-box;">{{ it.ic }}</span>
+              <span aria-hidden="true" style="flex: none; width: 60px; display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: {{ it.horaCor }};">{{ it.hora }}</span>
+                <sc-if value="{{ it.mudou }}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(247,246,243,.6); text-decoration: line-through;">{{ it.h0 }}</span></sc-if>
+              </span>
+              <span aria-hidden="true" style="flex: 1; min-width: 0; font-size: 15px; line-height: 1.35; text-decoration: {{ it.deco }};">{{ it.t }}</span>
+              <sc-if value="{{ it.temFeito }}"><span aria-hidden="true" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(247,246,243,.65);">{{ it.feito }}</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <input type="time" value="{{ dd.novoH }}" sc-camel-on-change="{{ dd.chNovoH }}" aria-label="Horário da nova etapa" style="flex: none; width: 104px; border: 1px solid rgba(247,246,243,.45); border-radius: 12px; background: #1d1b19; color: #f7f6f3; padding: 11px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 15px;">
+          <input value="{{ dd.novoT }}" sc-camel-on-change="{{ dd.chNovoT }}" aria-label="Nome da nova etapa" placeholder="Nova etapa" style="flex: 1; min-width: 0; border: 1px solid rgba(247,246,243,.45); border-radius: 12px; background: #1d1b19; color: #f7f6f3; padding: 11px 12px; font-size: 15px;">
+          <button sc-camel-on-click="{{ dd.onAdd }}" aria-label="Adicionar etapa" style="flex: none; width: 46px; height: 46px; border: none; border-radius: 50%; background: #f7f6f3; color: #0e0d0c; font-size: 22px; cursor: pointer;"><span aria-hidden="true">+</span></button>
+        </div>
+        <sc-if value="{{ dd.temAtraso }}">
+          <button sc-camel-on-click="{{ dd.onZerar }}" style="align-self: center; border: none; background: none; color: rgba(247,246,243,.85); font-size: 13.5px; cursor: pointer; text-decoration: underline; padding: 10px;">Voltar aos horários originais</button>
+        </sc-if>
+        <span style="text-align: center; font-size: 12.5px; line-height: 1.5; color: rgba(247,246,243,.7);">O atraso é medido pela próxima etapa: se uma etapa termina depois do horário em que a seguinte deveria começar, os próximos horários se ajustam sozinhos. O Modo Dia D funciona mesmo sem internet e mesmo se o plano vencer.</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ dadosAberto }}">
+    <div data-ov="dados" data-z="88" role="dialog" aria-modal="true" aria-label="Mais: conta, backup e ajuda" style="position: absolute; inset: 0; background: rgba(14,13,12,0.72); z-index: 88; display: flex; flex-direction: column; justify-content: flex-end;">
+      <div sc-camel-on-click="{{ onFecharDados }}" style="flex: 1; min-height: 24px;"></div>
+      <div data-folha="1" style="background: var(--gray-25); border-radius: 28px 28px 0 0; padding: 16px 22px calc(24px + env(safe-area-inset-bottom)); animation: riseIn 260ms cubic-bezier(0.16,1,0.3,1) both;">
+        <div aria-hidden="true" style="width: 40px; height: 4px; border-radius: 999px; background: var(--gray-300); margin: 0 auto 14px;"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; outline: none;">Mais</h2>
+          <button sc-camel-on-click="{{ onFecharDados }}" style="border: 1px solid var(--gray-300); background: var(--gray-0); border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 600; color: var(--gray-700); cursor: pointer;">Fechar</button>
+        </div>
+
+        <sc-if value="{{ temConta }}">
+          <section aria-label="Sua conta" style="margin-top: 14px; padding: 14px 16px; border-radius: 18px; background: var(--gray-0); border: 1px solid var(--border-default);">
+            <h3 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600);">Sua conta</h3>
+            <div style="font-size: 15px; font-weight: 600; margin-top: 6px; overflow-wrap: anywhere;">{{ contaEmail }}</div>
+            <div style="font-size: 13.5px; color: var(--gray-700); margin-top: 2px;">{{ contaPlano }} · <span style="color: {{ contaValCor }}; font-weight: 600;">{{ contaValidade }}</span></div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+              <span style="font-size: 13px; color: var(--gray-700);">Código de acesso:</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.06em;">{{ contaCodigo }}</span>
+              <button sc-camel-on-click="{{ onVerCodigo }}" style="border: none; background: none; padding: 8px 4px; font-size: 13px; font-weight: 600; color: var(--accent-700); cursor: pointer; text-decoration: underline;">{{ verCodigoLabel }}</button>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+              <button sc-camel-on-click="{{ onPlanosConta }}" style="flex: 1 1 140px; padding: 11px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 13px; font-weight: 700; cursor: pointer;">{{ planosContaLabel }}</button>
+              <button sc-camel-on-click="{{ onSair }}" style="flex: 1 1 100px; padding: 11px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13px; font-weight: 600; cursor: pointer;">Sair da conta</button>
+            </div>
+            <div style="font-size: 12px; color: var(--gray-600); line-height: 1.5; margin-top: 8px;">Sair não apaga a agenda deste aparelho. Para cancelar, pedir reembolso ou liberar um aparelho, use os contatos abaixo.</div>
+          </section>
+        </sc-if>
+
+        <section aria-label="Backup" style="margin-top: 14px;">
+          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em;">{{ driveTitulo }}</h3>
+          <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.55; margin-top: 6px; text-wrap: pretty;">{{ driveSub }}</div>
+          <div role="status" style="display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 14px; border-radius: 999px; background: var(--gray-0); border: 1px solid var(--border-default);">
+            <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{ nuvemColor }}; flex: none;"></span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--gray-700);">{{ salvoTexto }}</span>
+          </div>
+          <button sc-camel-on-click="{{ onDriveBtn }}" style="width: 100%; margin-top: 12px; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14px; font-weight: 700; cursor: pointer;">{{ driveBtnLabel }}</button>
+          <div style="display: flex; gap: 9px; margin-top: 10px;">
+            <button sc-camel-on-click="{{ onBaixarBackup }}" style="flex: 1; padding: 12px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer;">Baixar backup</button>
+            <label style="flex: 1; padding: 12px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: center; position: relative;">
+              Restaurar backup
+              <input type="file" accept=".json,application/json" sc-camel-on-change="{{ onEscolherArquivo }}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%;">
+            </label>
+          </div>
+          <label style="display: block; margin-top: 10px; padding: 12px 0; border: 1px dashed var(--gray-400); border-radius: 999px; background: none; color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: center; position: relative;">
+            Importar da minha agenda (.ics)
+            <input type="file" accept=".ics,text/calendar" sc-camel-on-change="{{ onEscolherIcs }}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%;">
+          </label>
+          <div style="font-size: 12.5px; color: var(--gray-600); line-height: 1.5; margin-top: 6px; text-wrap: pretty;">Exporte do Google Agenda, Outlook ou iPhone e escolha o arquivo aqui. Traz compromissos de 12 meses atrás em diante, inclusive os repetidos, sem duplicar. Errou? Dá para desfazer logo depois.</div>
+        </section>
+
+        <section aria-label="Ferramentas" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <button sc-camel-on-click="{{ onAbrirRelat }}" style="width: 100%; padding: 12px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer;">Relatório em PDF</button>
+          <button sc-camel-on-click="{{ onAbrirAvisos }}" style="width: 100%; padding: 12px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer;">Avisos e lembretes</button>
+          <button sc-camel-on-click="{{ onTourStart }}" style="width: 100%; padding: 12px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer;">Rever como funciona</button>
+          <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 0;">
+            <span style="font-size: 13.5px; color: var(--gray-700);">A semana começa no</span>
+            <sc-raw-select value="{{ semanaV }}" sc-camel-on-change="{{ chSemana }}" style="width: auto !important; border: 1px solid var(--border-default); border-radius: 10px; background: var(--gray-0); padding: 9px 11px; font-size: 14px; color: var(--text-primary);">
+              <sc-for list="{{ semanaOpts }}" as="so" hint-placeholder-count="2"><option value="{{ so.k }}">{{ so.k }}</option></sc-for>
+            </sc-raw-select>
+          </label>
+        </section>
+
+        <section aria-label="Ajuda" style="margin-top: 16px; padding: 14px 16px; border-radius: 18px; background: var(--accent-25); border: 1px solid var(--accent-100);">
+          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: var(--accent-900);">Precisa de ajuda?</h3>
+          <div style="font-size: 13.5px; color: var(--accent-900); line-height: 1.5; margin-top: 4px;">Fale direto com quem fez o app. Respondemos por e-mail em até 1 dia útil.</div>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px;">
+            <a href="{{ suporteHref }}" style="display: block; text-align: center; padding: 12px 0; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 13.5px; font-weight: 700; text-decoration: none;">Falar com o suporte</a>
+            <a href="{{ cancelarHref }}" style="font-size: 13px; color: var(--accent-900); padding: 6px 0;">Cancelar ou pedir reembolso</a>
+            <a href="{{ aparelhosHref }}" style="font-size: 13px; color: var(--accent-900); padding: 6px 0;">Liberar um aparelho ou trocar meu código</a>
+          </div>
+        </section>
+
+        <div style="display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap; align-items: center;">
+          <a href="#" sc-camel-on-click="{{ onAbrirTermos }}" style="font-size: 13px; color: var(--gray-700); padding: 6px 0;">Termos de uso</a>
+          <a href="#" sc-camel-on-click="{{ onAbrirPrivacidade }}" style="font-size: 13px; color: var(--gray-700); padding: 6px 0;">Privacidade</a>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gray-600); margin-left: auto;">{{ versao }}</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ conviteAberto }}">
+    <div data-ov="convite" data-z="89" role="dialog" aria-modal="true" aria-label="Guarde uma cópia da sua agenda" style="position: absolute; inset: 0; background: rgba(14,13,12,0.72); z-index: 89; display: flex; flex-direction: column; justify-content: flex-end;">
+      <div sc-camel-on-click="{{ onFecharConvite }}" style="flex: 1;"></div>
+      <div data-folha="1" style="background: var(--gray-25); border-radius: 28px 28px 0 0; padding: 20px 22px calc(24px + env(safe-area-inset-bottom)); animation: riseIn 260ms cubic-bezier(0.16,1,0.3,1) both;">
+        <div aria-hidden="true" style="width: 40px; height: 4px; border-radius: 999px; background: var(--gray-300); margin: 0 auto 18px;"></div>
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: var(--success-500); flex: none;"></span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600);">Evento salvo neste aparelho</span>
+        </div>
+        <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; text-wrap: pretty; outline: none;">Guarde uma cópia da sua agenda</h2>
+        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 8px; text-wrap: pretty;">Hoje ela está guardada só neste aparelho. Conecte seu Google Drive e cada alteração vira backup na sua própria conta: trocou de aparelho, entra com o mesmo e-mail, conecta o mesmo Google e volta tudo.</div>
+        <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 18px;">
+          <button sc-camel-on-click="{{ onConviteDrive }}" style="width: 100%; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14.5px; font-weight: 700; cursor: pointer;">Conectar meu Google Drive</button>
+          <button sc-camel-on-click="{{ onConviteBackup }}" style="width: 100%; padding: 13px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 14px; font-weight: 600; cursor: pointer;">Só baixar um arquivo de backup</button>
+          <button sc-camel-on-click="{{ onFecharConvite }}" style="width: 100%; padding: 12px 0; border: none; background: none; color: var(--gray-700); font-size: 14px; cursor: pointer;">Depois</button>
+        </div>
+        <div style="font-size: 12.5px; color: var(--gray-600); line-height: 1.5; margin-top: 12px;">Você pode fazer isso quando quiser em Mais, na barra de baixo.</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ paywallOpen }}">
+    <div data-ov="paywall" data-z="90" role="dialog" aria-modal="true" aria-label="{{ paywallTitle }}" style="position: absolute; inset: 0; background: rgba(14,13,12,0.72); z-index: 90; display: flex; flex-direction: column; justify-content: flex-end;">
+      <div sc-camel-on-click="{{ onFecharPaywall }}" style="flex: 1;"></div>
+      <div data-folha="1" style="background: var(--gray-25); border-radius: 28px 28px 0 0; padding: 22px 22px calc(24px + env(safe-area-inset-bottom)); animation: riseIn 260ms cubic-bezier(0.16,1,0.3,1) both;">
+        <div aria-hidden="true" style="width: 40px; height: 4px; border-radius: 999px; background: var(--gray-300); margin: 0 auto 18px;"></div>
+        <div style="font-family: Newsreader, serif; font-style: italic; font-size: 15px; color: var(--accent-700);">{{ paywallOlho }}</div>
+        <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 5px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; text-wrap: pretty; outline: none;">{{ paywallTitle }}</h2>
+        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 8px; text-wrap: pretty;">{{ paywallSub }}</div>
+        <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 20px;">
+          <button sc-camel-on-click="{{ onVerPlanos }}" style="width: 100%; padding: 15px 0; border: none; border-radius: 999px; background: var(--accent-500); color: var(--gray-950); font-size: 15px; font-weight: 700; cursor: pointer;">{{ paywallCta }}</button>
+          <button sc-camel-on-click="{{ onFecharPaywall }}" style="width: 100%; padding: 12px 0; border: none; background: none; color: var(--gray-700); font-size: 14px; cursor: pointer;">Agora não</button>
+        </div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--gray-600); text-align: center; margin-top: 12px;">Reembolso integral em 7 dias · cancelamento sem multa</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ conviteNotifAberto }}">
+    <div data-ov="conviteNotif" data-z="91" role="dialog" aria-modal="true" aria-label="Avisos na véspera" style="position: absolute; inset: 0; background: rgba(14,13,12,0.72); z-index: 91; display: flex; flex-direction: column; justify-content: flex-end;">
+      <div sc-camel-on-click="{{ onFecharConviteNotif }}" style="flex: 1;"></div>
+      <div data-folha="1" style="background: var(--gray-25); border-radius: 28px 28px 0 0; padding: 20px 22px calc(24px + env(safe-area-inset-bottom)); animation: riseIn 260ms cubic-bezier(0.16,1,0.3,1) both;">
+        <div aria-hidden="true" style="width: 40px; height: 4px; border-radius: 999px; background: var(--gray-300); margin: 0 auto 18px;"></div>
+        <div style="font-family: Newsreader, serif; font-style: italic; font-size: 15px; color: var(--accent-700);">Um lembrete a menos na cabeça</div>
+        <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; text-wrap: pretty; outline: none;">Quer receber avisos na véspera?</h2>
+        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 8px; text-wrap: pretty;">Avisamos um dia antes de cada evento, quando uma tarefa fica para trás e quando os gastos passam do valor fechado. Os avisos aparecem quando o app está aberto ou instalado na tela de início.</div>
+        <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 18px;">
+          <button sc-camel-on-click="{{ onAceitarNotif }}" style="width: 100%; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14.5px; font-weight: 700; cursor: pointer;">Sim, quero receber avisos</button>
+          <button sc-camel-on-click="{{ onFecharConviteNotif }}" style="width: 100%; padding: 12px 0; border: none; background: none; color: var(--gray-700); font-size: 14px; cursor: pointer;">Agora não</button>
+        </div>
+        <div style="font-size: 12.5px; color: var(--gray-600); line-height: 1.5; margin-top: 12px;">Dá para ligar depois em Mais → Avisos e lembretes.</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ avisosAberto }}">
+    <div data-ov="avisos" data-z="92" role="dialog" aria-modal="true" aria-label="Avisos e lembretes" style="position: absolute; inset: 0; background: rgba(14,13,12,0.72); z-index: 92; display: flex; flex-direction: column; justify-content: flex-end;">
+      <div sc-camel-on-click="{{ onFecharAvisos }}" style="flex: 1; min-height: 40px;"></div>
+      <div style="background: var(--gray-25); border-radius: 28px 28px 0 0; max-height: 88%; display: flex; flex-direction: column; animation: riseIn 260ms cubic-bezier(0.16,1,0.3,1) both;">
+        <div style="flex: none; padding: 16px 22px 12px;">
+          <div aria-hidden="true" style="width: 40px; height: 4px; border-radius: 999px; background: var(--gray-300); margin: 0 auto 16px;"></div>
+          <div style="font-family: Newsreader, serif; font-style: italic; font-size: 15px; color: var(--accent-700);">Avisos</div>
+          <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 3px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; outline: none;">O que você quer saber</h2>
+          <div role="status" style="display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 14px; border-radius: 999px; background: var(--gray-0); border: 1px solid var(--border-default);">
+            <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{ permCor }}; flex: none;"></span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--gray-700);">{{ permTexto }}</span>
+          </div>
+          <sc-if value="{{ permPendente }}">
+            <button sc-camel-on-click="{{ onPedirPerm }}" style="width: 100%; margin-top: 11px; padding: 13px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14px; font-weight: 700; cursor: pointer;">Liberar avisos neste aparelho</button>
+          </sc-if>
+          <sc-if value="{{ permNegada }}">
+            <div style="font-size: 13px; color: var(--gray-600); line-height: 1.55; margin-top: 10px; text-wrap: pretty;">Para reativar, abra as configurações do navegador, procure Notificações e libere este site.</div>
+          </sc-if>
+          <sc-if value="{{ temNotifAviso }}">
+            <div style="font-size: 13px; color: var(--accent-900); line-height: 1.55; margin-top: 10px; text-wrap: pretty;">{{ notifAviso }}</div>
+          </sc-if>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 22px 0;">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <sc-for list="{{ tiposAviso }}" as="av" hint-placeholder-count="6">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--gray-100); opacity: {{ av.op }};">
+                <div style="min-width: 0;">
+                  <div style="font-size: 14.5px; font-weight: 600; line-height: 1.35;">{{ av.t }}</div>
+                  <div style="font-size: 12.5px; color: var(--gray-600); line-height: 1.5; margin-top: 2px; text-wrap: pretty;">{{ av.d }}</div>
+                </div>
+                <button role="switch" aria-checked="{{ av.checked }}" aria-label="{{ av.t }}" sc-camel-on-click="{{ av.onToggle }}" style="width: 48px; height: 28px; flex: none; border: none; border-radius: 999px; background: {{ av.trilhaBg }}; cursor: pointer; padding: 0; position: relative; transition: background 160ms;">
+                  <span aria-hidden="true" style="position: absolute; top: 3px; left: {{ av.bolinhaX }}; width: 22px; height: 22px; border-radius: 999px; background: var(--gray-0); box-shadow: var(--shadow-xs); transition: left 160ms cubic-bezier(0.16,1,0.3,1);"></span>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; margin-top: 16px;">
+            <label style="display: flex; flex-direction: column; gap: 5px;">
+              <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Avisos a partir de</span>
+              <input type="time" value="{{ horaResumo }}" sc-camel-on-change="{{ chHoraResumo }}" style="border: 1px solid var(--border-default); border-radius: 10px; background: var(--gray-0); padding: 10px 11px; font-size: 14px; color: var(--text-primary);">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 5px;">
+              <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Dia do resumo</span>
+              <sc-raw-select value="{{ diaResumo }}" sc-camel-on-change="{{ chDiaResumo }}" style="border: 1px solid var(--border-default); border-radius: 10px; background: var(--gray-0); padding: 10px 11px; font-size: 14px; color: var(--text-primary);">
+                <sc-for list="{{ diasSemana }}" as="ds" hint-placeholder-count="7">
+                  <option value="{{ ds.k }}">{{ ds.k }}</option>
+                </sc-for>
+              </sc-raw-select>
+            </label>
+          </div>
+          <div style="font-size: 12.5px; color: var(--gray-600); line-height: 1.55; margin-top: 14px; text-wrap: pretty;">Os avisos saem do próprio aparelho, sem servidor. Eles aparecem quando o app está aberto ou instalado na tela de início; com o navegador fechado, chegam na próxima vez que você abrir.</div>
+        </div>
+        <div style="flex: none; padding: 12px 22px calc(20px + env(safe-area-inset-bottom));">
+          <button sc-camel-on-click="{{ onFecharAvisos }}" style="width: 100%; padding: 13px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 14px; font-weight: 600; cursor: pointer;">Pronto</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ relatAberto }}">
+    <div data-ov="relat" data-z="93" role="dialog" aria-modal="true" aria-label="Relatório em PDF" style="position: absolute; inset: 0; background: rgba(14,13,12,0.72); z-index: 93; display: flex; flex-direction: column; justify-content: flex-end;">
+      <div sc-camel-on-click="{{ onFecharRelat }}" style="flex: 1;"></div>
+      <div data-folha="1" style="background: var(--gray-25); border-radius: 28px 28px 0 0; padding: 20px 22px calc(24px + env(safe-area-inset-bottom)); animation: riseIn 260ms cubic-bezier(0.16,1,0.3,1) both;">
+        <div aria-hidden="true" style="width: 40px; height: 4px; border-radius: 999px; background: var(--gray-300); margin: 0 auto 18px;"></div>
+        <div style="font-family: Newsreader, serif; font-style: italic; font-size: 15px; color: var(--accent-700);">Para enviar ao cliente ou ao sócio</div>
+        <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; outline: none;">Relatório em PDF</h2>
+        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 8px; text-wrap: pretty;">Abre numa aba nova pronto para imprimir ou salvar como PDF, com os valores completos em reais. Para um evento só, use o ícone de documento no card dele.</div>
+        <label style="display: flex; flex-direction: column; gap: 5px; margin-top: 16px;">
+          <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Nome no cabeçalho</span>
+          <input value="{{ marcaTexto }}" sc-camel-on-change="{{ chMarca }}" placeholder="Sua produtora ou seu nome" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 10px; background: var(--gray-0); padding: 12px 13px; font-size: 15px; color: var(--text-primary);">
+        </label>
+        <sc-if value="{{ temRelatAviso }}">
+          <div role="alert" style="font-size: 13px; color: var(--danger-500); line-height: 1.5; margin-top: 12px;">{{ relatAviso }}</div>
+        </sc-if>
+        <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 16px;">
+          <label style="display: flex; flex-direction: column; gap: 5px;">
+            <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Mês</span>
+            <sc-raw-select value="{{ relatMesV }}" sc-camel-on-change="{{ chRelatMes }}" style="border: 1px solid var(--border-default); border-radius: 10px; background: var(--gray-0); padding: 11px; font-size: 15px; color: var(--text-primary);">
+              <sc-for list="{{ relatMesOpts }}" as="ro" hint-placeholder-count="12"><option value="{{ ro.v }}">{{ ro.l }}</option></sc-for>
+            </sc-raw-select>
+          </label>
+          <button sc-camel-on-click="{{ onRelatMes }}" style="width: 100%; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14.5px; font-weight: 700; cursor: pointer;">{{ relatMesLabel }}</button>
+          <label style="display: flex; flex-direction: column; gap: 5px; margin-top: 6px;">
+            <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Ano</span>
+            <sc-raw-select value="{{ relatAnoV }}" sc-camel-on-change="{{ chRelatAno }}" style="border: 1px solid var(--border-default); border-radius: 10px; background: var(--gray-0); padding: 11px; font-size: 15px; color: var(--text-primary);">
+              <sc-for list="{{ relatAnoOpts }}" as="ra" hint-placeholder-count="4"><option value="{{ ra.v }}">{{ ra.l }}</option></sc-for>
+            </sc-raw-select>
+          </label>
+          <button sc-camel-on-click="{{ onRelatAno }}" style="width: 100%; padding: 13px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 14px; font-weight: 600; cursor: pointer;">{{ relatAnoLabel }}</button>
+          <button sc-camel-on-click="{{ onFecharRelat }}" style="width: 100%; padding: 12px 0; border: none; background: none; color: var(--gray-700); font-size: 14px; cursor: pointer;">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showPlanos }}">
+    <div data-ov="planos" data-z="95" role="dialog" aria-modal="true" aria-label="Planos" style="position: absolute; inset: 0; background: var(--gray-25); z-index: 95; overflow-y: auto; padding: max(20px, env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));">
+      <div style="max-width: 560px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+          <div>
+            <div style="font-family: Newsreader, serif; font-style: italic; font-size: 15px; color: var(--accent-700);">Escolha seu plano</div>
+            <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; outline: none;">{{ planosTitulo }}</h2>
+          </div>
+          <button sc-camel-on-click="{{ onFecharPlanos }}" aria-label="Fechar planos" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid var(--gray-300); background: var(--gray-0); display: grid; place-items: center; cursor: pointer; color: var(--gray-700);">
+            <svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 10px; text-wrap: pretty;">Um evento mal orçado custa mais que um ano de assinatura. Reembolso integral em 7 dias.</div>
+
+        <sc-if value="{{ licAtiva }}">
+          <div role="status" style="margin-top: 16px; padding: 12px 16px; border-radius: 16px; background: var(--success-100); border: 1px solid var(--success-500);">
+            <div style="font-size: 14px; font-weight: 600; color: var(--gray-900);">{{ licValidade }}</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ aguardandoPag }}">
+          <div role="status" style="margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--accent-25); border: 1px solid var(--accent-600);">
+            <div style="font-size: 14px; font-weight: 700; color: var(--accent-900);">Aguardando a confirmação do pagamento…</div>
+            <div style="font-size: 13px; color: var(--accent-900); line-height: 1.5; margin-top: 4px;">Pode deixar esta tela aberta ou voltar depois: assim que o pagamento for confirmado, o acesso libera aqui sozinho. Pix e cartão costumam levar poucos minutos; boleto, até 3 dias úteis.</div>
+          </div>
+        </sc-if>
+
+        <div style="font-size: 13.5px; color: var(--gray-700); line-height: 1.5; margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: var(--gray-0); border: 1px solid var(--border-default);"><strong>Importante:</strong> {{ planoAviso }}</div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+          <sc-for list="{{ planos }}" as="pl" hint-placeholder-count="2">
+            <div style="background: {{ pl.bg }}; border: 1px solid {{ pl.bd }}; border-radius: 24px; padding: 18px 18px 20px; box-shadow: var(--shadow-sm); position: relative;">
+              <sc-if value="{{ pl.badge }}">
+                <div style="position: absolute; top: 16px; right: 16px; padding: 4px 11px; border-radius: 999px; background: var(--accent-500); color: var(--gray-950); font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">{{ pl.badge }}</div>
+              </sc-if>
+              <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; color: {{ pl.fg }};">{{ pl.nome }}</h3>
+              <div style="display: flex; align-items: baseline; gap: 7px; margin-top: 8px;">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.03em; line-height: 1; color: {{ pl.fg }};">{{ pl.preco }}</span>
+                <span style="font-size: 14px; font-weight: 600; color: {{ pl.sub }};">{{ pl.unidade }}</span>
+              </div>
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.02em; color: {{ pl.sub }}; margin-top: 7px;">{{ pl.nota }}</div>
+              <ul style="list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 8px;">
+                <sc-for list="{{ pl.itens }}" as="it" hint-placeholder-count="6">
+                  <li style="display: flex; align-items: flex-start; gap: 9px;">
+                    <svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="{{ it.c }}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span style="font-size: 14px; line-height: 1.4; color: {{ it.fg }};">{{ it.t }}</span>
+                  </li>
+                </sc-for>
+              </ul>
+              <button sc-camel-on-click="{{ pl.onPick }}" style="width: 100%; margin-top: 20px; padding: 14px 0; border-radius: 999px; border: 1.5px solid {{ pl.btnBd }}; background: {{ pl.btnBg }}; color: {{ pl.btnFg }}; font-size: 15px; font-weight: 700; cursor: pointer;">Escolher {{ pl.nome }} (abre o pagamento)</button>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top: 20px; padding: 16px; border-radius: 20px; background: var(--gray-0); border: 1px solid var(--border-default); box-shadow: var(--shadow-xs);">
+          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px;">Já paguei</h3>
+          <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.55; margin-top: 6px; text-wrap: pretty;">Toque em "Já paguei: conferir agora" para buscar seu pagamento. Se recebeu um código de acesso por e-mail (formato GE-XXXXXX), cole abaixo para entrar com ele.</div>
+          <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 13px;">
+            <label style="display: flex; flex-direction: column; gap: 5px;">
+              <span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); font-family: 'IBM Plex Mono', monospace;">Código de acesso (opcional)</span>
+              <input value="{{ codigoLic }}" sc-camel-on-change="{{ chCodigoLic }}" placeholder="GE-XXXXXX" autocapitalize="characters" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 10px; background: var(--gray-25); padding: 12px 13px; font-family: 'IBM Plex Mono', monospace; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-primary);">
+            </label>
+            <sc-if value="{{ temErro }}">
+              <div role="alert" style="font-size: 13px; color: var(--danger-500); line-height: 1.5;">{{ licErro }}</div>
+            </sc-if>
+            <button sc-camel-on-click="{{ onAtivar }}" style="width: 100%; padding: 13px 0; border: 1.5px solid var(--gray-900); border-radius: 999px; background: var(--gray-0); color: var(--gray-900); font-size: 14px; font-weight: 700; cursor: pointer;">{{ ativarLabel }}</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; padding: 14px 16px; border-radius: 18px; border: 1px dashed var(--gray-400);">
+          <div style="font-size: 13.5px; color: var(--gray-700); line-height: 1.55;">Reembolso integral em 7 dias, sem justificativa. Cancele quando quiser, sem multa: é só escrever para o suporte. Se cancelar, seus dados continuam com você.</div>
+        </div>
+        <div style="display: flex; gap: 16px; justify-content: center; margin-top: 16px;">
+          <a href="#" sc-camel-on-click="{{ onAbrirTermos }}" style="font-size: 13px; color: var(--gray-700); padding: 6px 0;">Termos de uso</a>
+          <a href="#" sc-camel-on-click="{{ onAbrirPrivacidade }}" style="font-size: 13px; color: var(--gray-700); padding: 6px 0;">Privacidade</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showAuth }}">
+    <div data-ov="auth" data-z="100" data-auth="1" role="dialog" aria-modal="true" aria-label="Entrar no Gestor de Eventos" style="position: absolute; inset: 0; background: var(--gray-25); z-index: 100; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden;">
+      <div style="flex: none; background: var(--gray-900); color: var(--text-inverse); padding: max(34px, env(safe-area-inset-top)) 24px 30px; border-radius: 0 0 28px 28px;">
+        <div style="font-family: Newsreader, serif; font-style: italic; font-size: 17px; color: var(--accent-300);">Olá!</div>
+        <h1 data-auth-titulo="1" data-autofocus="1" sc-camel-tab-index="-1" style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em; line-height: 1.15; outline: none;">Gestor de Eventos</h1>
+        <div data-auth-sub="1" style="font-size: 14px; color: rgba(247,246,243,.8); line-height: 1.55; margin-top: 9px; max-width: 320px; text-wrap: pretty;">Sua agenda, seus custos e seu resultado do ano em um lugar só.</div>
+        <div style="display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3);">
+          <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: var(--accent-500);"></span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.03em; color: var(--gray-25);">7 dias grátis · sem cartão · sem senha</span>
+        </div>
+      </div>
+
+      <div data-login="1" style="flex: 1; padding: 22px 24px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column;">
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px;">
+          <li style="display: flex; gap: 11px; align-items: flex-start;">
+            <svg aria-hidden="true" width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--accent-600)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>
+              <div style="font-size: 15px; font-weight: 600; line-height: 1.35;">Sua agenda fica com você</div>
+              <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.5; margin-top: 2px; text-wrap: pretty;">Seus eventos ficam no seu aparelho e, se quiser, no seu Google Drive. Não em servidor nosso.</div>
+            </div>
+          </li>
+          <li style="display: flex; gap: 11px; align-items: flex-start;">
+            <svg aria-hidden="true" width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--accent-600)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>
+              <div style="font-size: 15px; font-weight: 600; line-height: 1.35;">Trocou de celular, nada se perde</div>
+              <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.5; margin-top: 2px; text-wrap: pretty;">Entre com o mesmo e-mail no aparelho novo e conecte o mesmo Google Drive: tudo volta.</div>
+            </div>
+          </li>
+          <li style="display: flex; gap: 11px; align-items: flex-start;">
+            <svg aria-hidden="true" width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--accent-600)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>
+              <div style="font-size: 15px; font-weight: 600; line-height: 1.35;">Funciona sem internet</div>
+              <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.5; margin-top: 2px; text-wrap: pretty;">Instale na tela de início: no meio do evento, sem sinal, continua tudo funcionando e salvando no aparelho.</div>
+            </div>
+          </li>
+        </ul>
+
+        <div style="display: flex; align-items: flex-start; gap: 6px; margin-top: 20px;">
+          <button role="checkbox" aria-checked="{{ termosChecked }}" aria-label="Li e aceito os Termos de uso e a Política de privacidade" sc-camel-on-click="{{ onTermos }}" style="width: 40px; height: 40px; flex: none; margin: -9px 0 0 -9px; border: none; background: none; padding: 0; display: grid; place-items: center; cursor: pointer;">
+            <span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid {{ termosBd }}; background: {{ termosBg }}; display: grid; place-items: center; color: var(--gray-25); box-sizing: border-box;">
+              <svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{ termosTick }};"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+          </button>
+          <span sc-camel-on-click="{{ onTermos }}" style="font-size: 14px; color: var(--gray-700); line-height: 1.5; cursor: pointer;">Li e aceito os <a href="termos.html" sc-camel-on-click="{{ onAbrirTermos }}">Termos de uso</a> e a <a href="privacidade.html" sc-camel-on-click="{{ onAbrirPrivacidade }}">Política de privacidade</a>.</span>
+        </div>
+
+        <div role="group" aria-label="Como entrar" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 18px; border-radius: 999px; background: var(--gray-50); border: 1px solid var(--border-default);">
+          <sc-for list="{{ loginTabs }}" as="lt" hint-placeholder-count="2">
+            <button sc-camel-on-click="{{ lt.pick }}" aria-pressed="{{ lt.pressed }}" style="padding: 11px 6px; border: none; border-radius: 999px; background: {{ lt.bg }}; color: {{ lt.fg }}; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 200ms;">{{ lt.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ loginModoEmail }}" hint-placeholder-val="{{ true }}">
+          <label style="display: flex; flex-direction: column; gap: 5px; margin-top: 18px;">
+            <span class="sr-only">Seu e-mail</span>
+            <input type="email" inputmode="email" autocomplete="email" value="{{ loginEmail }}" sc-camel-on-change="{{ chLoginEmail }}" placeholder="Seu e-mail" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 14px; padding: 15px 16px; font-size: 16px; background: var(--gray-0); color: var(--text-primary);">
+          </label>
+          <button sc-camel-on-click="{{ onPedirLink }}" style="width: 100%; margin-top: 10px; padding: 15px 0; border: none; border-radius: 999px; background: {{ entrarBg }}; color: {{ entrarFg }}; font-size: 15px; font-weight: 700; cursor: pointer;">{{ linkLabel }}</button>
+        </sc-if>
+        <sc-if value="{{ loginModoCodigo }}">
+          <label style="display: flex; flex-direction: column; gap: 5px; margin-top: 18px;">
+            <span class="sr-only">Código de acesso</span>
+            <input value="{{ loginCodigo }}" sc-camel-on-change="{{ chLoginCodigo }}" placeholder="GE-XXXXXX" autocapitalize="characters" autocomplete="one-time-code" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 14px; padding: 15px 16px; font-size: 16px; background: var(--gray-0); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.06em;">
+          </label>
+          <button sc-camel-on-click="{{ onEntrarCodigo }}" style="width: 100%; margin-top: 10px; padding: 15px 0; border: none; border-radius: 999px; background: {{ entrarBg }}; color: {{ entrarFg }}; font-size: 15px; font-weight: 700; cursor: pointer;">{{ codigoLabel }}</button>
+        </sc-if>
+        <div role="alert" aria-live="assertive">
+          <sc-if value="{{ temEntrarErro }}">
+            <div style="font-size: 13.5px; color: var(--danger-500); line-height: 1.5; margin-top: 12px; font-weight: 600;">{{ entrarErro }}</div>
+          </sc-if>
+        </div>
+        <div role="status">
+          <sc-if value="{{ temLinkMsg }}">
+            <div style="margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--success-100); border: 1px solid var(--success-500); font-size: 14px; line-height: 1.55; color: var(--gray-900); text-wrap: pretty;">{{ linkMsg }}</div>
+          </sc-if>
+        </div>
+        <div style="font-size: 13px; color: var(--gray-600); line-height: 1.5; margin-top: 12px; text-wrap: pretty;">Sem senha: mandamos um link de acesso para o seu e-mail. O backup no Google Drive é opcional e fica em Mais, dentro do app.</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--gray-600); margin-top: 16px;">{{ versao }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ trocaAberto }}">
+    <div data-ov="troca" data-z="104" role="dialog" aria-modal="true" aria-label="Trocar de conta?" style="position: absolute; inset: 0; background: rgba(14,13,12,0.72); z-index: 104; display: flex; flex-direction: column; justify-content: flex-end;">
+      <div style="flex: 1;"></div>
+      <div data-folha="1" style="background: var(--gray-25); border-radius: 28px 28px 0 0; padding: 22px 22px calc(24px + env(safe-area-inset-bottom));">
+        <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; outline: none;">Trocar de conta?</h2>
+        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 8px; overflow-wrap: anywhere;">{{ trocaTexto }}</div>
+        <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 18px;">
+          <button sc-camel-on-click="{{ onTrocaRecusar }}" style="width: 100%; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14px; font-weight: 700; cursor: pointer; overflow-wrap: anywhere;">{{ trocaAtual }}</button>
+          <button sc-camel-on-click="{{ onTrocaAceitar }}" style="width: 100%; padding: 13px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 14px; font-weight: 600; cursor: pointer; overflow-wrap: anywhere;">{{ trocaNovo }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ confirmAberto }}">
+    <div data-ov="confirm" data-z="106" role="alertdialog" aria-modal="true" aria-label="Excluir evento?" style="position: absolute; inset: 0; background: rgba(14,13,12,0.72); z-index: 106; display: flex; flex-direction: column; justify-content: flex-end;">
+      <div sc-camel-on-click="{{ onCancelarExcluir }}" style="flex: 1;"></div>
+      <div data-folha="1" style="background: var(--gray-25); border-radius: 28px 28px 0 0; padding: 22px 22px calc(24px + env(safe-area-inset-bottom));">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; overflow-wrap: anywhere;">Excluir "{{ confirmNome }}"?</h2>
+        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 8px;">O evento, os gastos e as tarefas dele saem da agenda. Logo depois aparece um botão "Desfazer" por 10 segundos.</div>
+        <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 18px;">
+          <button data-autofocus="1" sc-camel-on-click="{{ onCancelarExcluir }}" style="width: 100%; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14.5px; font-weight: 700; cursor: pointer;">Manter o evento</button>
+          <button sc-camel-on-click="{{ onConfirmarExcluir }}" style="width: 100%; padding: 13px 0; border: 1.5px solid var(--danger-500); border-radius: 999px; background: var(--gray-0); color: var(--danger-500); font-size: 14px; font-weight: 700; cursor: pointer;">Sim, excluir</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ legalAberto }}">
+    <div data-ov="legal" data-z="110" role="dialog" aria-modal="true" aria-label="{{ legalTitulo }}" style="position: absolute; inset: 0; background: var(--gray-25); z-index: 110; display: flex; flex-direction: column;">
+      <div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(18px, env(safe-area-inset-top)) 20px 14px; border-bottom: 1px solid var(--border-default); background: var(--gray-25);">
+        <div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-600);">Gestor de Eventos</div>
+          <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 3px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; outline: none;">{{ legalTitulo }}</h2>
+        </div>
+        <button sc-camel-on-click="{{ onFecharLegal }}" aria-label="Fechar" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid var(--gray-300); background: var(--gray-0); display: grid; place-items: center; cursor: pointer; color: var(--gray-700);">
+          <svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div role="group" aria-label="Documento" style="flex: none; display: flex; gap: 6px; padding: 12px 20px;">
+        <button sc-camel-on-click="{{ onAbrirTermos }}" aria-pressed="{{ legalTabT.pressed }}" style="flex: 1; padding: 10px 0; border-radius: 999px; border: 1px solid {{ legalTabT.bd }}; background: {{ legalTabT.bg }}; color: {{ legalTabT.fg }}; font-size: 13.5px; font-weight: 600; cursor: pointer;">Termos</button>
+        <button sc-camel-on-click="{{ onAbrirPrivacidade }}" aria-pressed="{{ legalTabP.pressed }}" style="flex: 1; padding: 10px 0; border-radius: 999px; border: 1px solid {{ legalTabP.bd }}; background: {{ legalTabP.bg }}; color: {{ legalTabP.fg }}; font-size: 13.5px; font-weight: 600; cursor: pointer;">Privacidade</button>
+      </div>
+      <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 20px calc(30px + env(safe-area-inset-bottom));">
+        <div style="max-width: 680px; margin: 0 auto;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--gray-600);">{{ legalAtualizado }}</div>
+          <div style="margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--accent-25); border: 1px solid var(--accent-100);">
+            <div style="font-size: 14px; color: var(--accent-900); line-height: 1.6; text-wrap: pretty;">{{ legalResumo }}</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+            <sc-for list="{{ legalSecoes }}" as="ls" hint-placeholder-count="10">
+              <div>
+                <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px;">{{ ls.t }}</h3>
+                <sc-for list="{{ ls.ps }}" as="lp" hint-placeholder-count="2">
+                  <p style="font-size: 14.5px; color: var(--gray-700); line-height: 1.65; margin: 8px 0 0; text-wrap: pretty;">{{ lp.t }}</p>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 24px; padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--gray-400);">
+            <div style="font-size: 13.5px; color: var(--gray-700); line-height: 1.6;">Dúvidas, cancelamento, reembolso ou exclusão de conta: <a href="mailto:joandersantos@outlook.com">joandersantos@outlook.com</a>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ tourOn }}">
+    <div data-ov="tour" data-z="120" role="dialog" aria-modal="true" aria-label="Como funciona" style="position: absolute; inset: 0; z-index: 120;">
+      <div aria-hidden="true" style="position: absolute; top: {{ tour.bt }}; left: {{ tour.bl }}; width: {{ tour.bw }}; height: {{ tour.bh }}; border: 2px solid var(--accent-500); border-radius: 16px; box-shadow: 0 0 0 2000px rgba(14,13,12,0.74); pointer-events: none; transition: all 220ms cubic-bezier(0.16,1,0.3,1);"></div>
+      <div style="position: absolute; left: 16px; right: 16px; max-width: 460px; margin: 0 auto; top: {{ tour.balTop }}; bottom: {{ tour.balBottom }}; background: var(--gray-25); border-radius: 20px; padding: 16px 17px 15px; box-shadow: var(--shadow-lg); animation: riseIn 220ms cubic-bezier(0.16,1,0.3,1) both;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-700);">{{ tour.contador }}</div>
+        <h2 data-autofocus="1" sc-camel-tab-index="-1" aria-live="polite" style="margin: 5px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; line-height: 1.25; text-wrap: pretty; outline: none;">{{ tour.t }}</h2>
+        <div style="font-size: 14px; color: var(--gray-700); line-height: 1.55; margin-top: 6px; text-wrap: pretty;">{{ tour.d }}</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px;">
+          <button sc-camel-on-click="{{ onTourSkip }}" style="border: none; background: none; padding: 10px 4px; font-size: 14px; color: var(--gray-700); cursor: pointer;">Pular</button>
+          <button sc-camel-on-click="{{ onTourNext }}" style="border: none; border-radius: 999px; padding: 11px 22px; background: var(--gray-900); color: var(--gray-25); font-size: 14px; font-weight: 700; cursor: pointer;">{{ tour.cta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;: {&quot;width&quot;: 390, &quot;height&quot;: 844}, &quot;accent&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#12a594&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#12a594&quot;, &quot;#2f6f5e&quot;, &quot;#3d5a8a&quot;, &quot;#8c4a6b&quot;], &quot;section&quot;: &quot;Aparência&quot;}, &quot;mostrarFinancas&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Conteúdo&quot;}, &quot;semanaComeca&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Domingo&quot;, &quot;options&quot;: [&quot;Domingo&quot;, &quot;Segunda&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Calendário&quot;}, &quot;precoAnual&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;R$ 29&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Conta&quot;}, &quot;precoMensal&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;R$ 39,99&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Conta&quot;}, &quot;linkAnual&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://www.asaas.com/c/g8tbwdp7rcyu0e2c&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Conta&quot;}, &quot;linkMensal&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://www.asaas.com/c/rtii5l7dol7mn07m&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Conta&quot;}, &quot;googleClientId&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;196265378127-uj00e2kn5hagtuua79e6jnt76vqp75k4.apps.googleusercontent.com&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Conta&quot;}}">/*@@LOGIC@@*/</script>
+
+
+</body></html>

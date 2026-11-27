@@ -1,47 +1,21 @@
-# Como publicar
+# Como publicar uma versão nova
 
-Todos os arquivos vão **na raiz** do repositório `design-performance/gestordeeventos`. Nada de subpasta.
-
-## Arquivos e o que cada um é
-
-| Arquivo | O que é | Endereço final |
-| --- | --- | --- |
-| `index.html` | Landing page (a porta de entrada) | `design-performance.github.io/gestordeeventos/` |
-| `app.html` | O aplicativo | `.../gestordeeventos/app.html` |
-| `termos.html` | Termos de uso | `.../gestordeeventos/termos.html` |
-| `privacidade.html` | Política de privacidade | `.../gestordeeventos/privacidade.html` |
-| `manifest.webmanifest` | Faz instalar como app | — |
-| `service-worker.js` | Cache e funcionamento offline | — |
-| `icon-192.png` / `icon-512.png` | Ícones de instalação | — |
-
-## Passo a passo
-
-1. Abra `github.com/design-performance/gestordeeventos`
-2. **Add file → Upload files**
-3. Arraste **todos** os arquivos desta pasta (menos este `COMO-PUBLICAR.md`)
-4. Confirme a substituição do `index.html` e do `service-worker.js`
-5. **Commit changes**
-
-Se ainda existirem no repositório, apague: `cobranca-anual.png` e `cobranca-mensal.png` (essas eram só para subir no Asaas).
+1. Edite o que precisar em `src/` (lógica, template ou textos legais em `src/legal.data.js`).
+2. Atualize a versão em dois lugares:
+   - `src/app.logic.js` → `const VERSAO = 'v19 · dd mmm aaaa';`
+   - `service-worker.js` → `const VERSAO = 'v19-aaaa-mm-dd';`
+3. Monte: `python3 tools/build.py`
+4. Teste local: `python3 -m http.server 8000` e abra `http://localhost:8000/app.html`.
+5. Commit e push na `main`. O GitHub Pages publica em alguns minutos.
 
 ## Conferir se deu certo
 
-1. Abra `design-performance.github.io/gestordeeventos/` — deve aparecer a **landing page**, não o app
-2. Clique em "Começar grátis" — abre o app
-3. Na tela de entrada do app, embaixo, deve aparecer **v11**
-4. Abra `.../gestordeeventos/privacidade.html` — é este link que vai para o Google
+1. `design-performance.github.io/gestordeeventos/` abre a landing.
+2. "Começar grátis" abre o app; no rodapé da tela de entrada (ou em Mais) aparece a versão nova.
+3. Crie um evento, feche a aba e abra de novo: ele continua lá.
 
-Se aparecer a versão antiga: feche todas as abas do site, limpe os dados dele no navegador e abra de novo. Quem já instalou o app na tela de início deve desinstalar e instalar outra vez.
+## Pendências fora deste repositório
 
-## Uma mudança importante
-
-Antes, o endereço principal abria o app. Agora abre a **landing page**, e o app fica em `/app.html`.
-
-Quem já instalou o app na tela de início continua caindo direto no aplicativo — a landing detecta isso e redireciona sozinha.
-
-## Depois de publicar
-
-1. **Google Cloud** → na tela de permissão OAuth, preencha o campo de política de privacidade com `https://design-performance.github.io/gestordeeventos/privacidade.html`
-2. Mesma tela → **Publicar app** → **Preparar para verificação** (tira o aviso de "app não verificado" e o limite de 100 usuários)
-3. Leve os termos a um advogado antes do primeiro cliente pagante
-4. Mande a landing para 10 produtores de evento
+- **Worker (Cloudflare)**: as correções de segurança e pagamento do Gestor estão num patch à parte (não versionado aqui porque o Worker também tem o código do Briefly). Depois de aplicar, configure `ASAAS_WEBHOOK_TOKEN` no Worker e o mesmo token no painel de webhooks do Asaas.
+- **Google Cloud**: na tela de permissão OAuth, use `https://design-performance.github.io/gestordeeventos/privacidade.html` como política de privacidade. O app usa só o escopo `drive.appdata` (o escopo de Agenda não é mais necessário — pode remover).
+- **Asaas**: confira se os links de pagamento são de cobrança avulsa ou assinatura recorrente; os Termos cobrem os dois casos.
