@@ -98,6 +98,15 @@ class Component extends DCLogic {
       ],
       planos: [
         {
+          nome: 'Gratuito', preco: 'R$ 0', nota: 'sem cartão · sem prazo',
+          badge: 'Fase aberta',
+          bg: 'var(--gray-900)', bd: 'var(--gray-900)', fg: 'var(--gray-25)', sub: 'var(--text-inverse-secondary)',
+          check: 'var(--accent-300)', btnBg: 'var(--accent-500)', btnFg: 'var(--gray-950)', btnBd: 'var(--accent-500)',
+          itens
+        }
+      ],
+      planosPagos: [
+        {
           nome: 'Anual', preco: this.props.precoAnual ?? 'R$ 29', nota: 'R$ 348 cobrados uma vez por ano',
           badge: 'Economize R$ 131,88',
           bg: 'var(--gray-900)', bd: 'var(--gray-900)', fg: 'var(--gray-25)', sub: 'var(--text-inverse-secondary)',
@@ -116,12 +125,12 @@ class Component extends DCLogic {
         { p: 'Preciso instalar algo da loja de aplicativos?', r: 'Não. Abre no navegador do celular e, se você quiser, instala na tela de início com um toque — daí funciona como qualquer aplicativo, inclusive sem internet.' },
         { p: 'Onde ficam os dados dos meus clientes e convidados?', r: 'No seu aparelho e, se você autorizar, numa área reservada do app dentro do seu Google Drive. Não mantemos servidor com essas informações.' },
         { p: 'E se eu trocar de celular?', r: 'Entre com o mesmo e-mail no aparelho novo e conecte o mesmo Google Drive: a agenda volta inteira. Também dá para baixar um arquivo de backup e restaurar quando quiser.' },
-        { p: 'O teste grátis pede cartão?', r: 'Não. São 7 dias completos sem cartão nenhum. Quando acabar, sua agenda continua visível e você decide se assina.' },
-        { p: 'Consigo cancelar depois?', r: 'A qualquer momento, sem multa: é só escrever para o suporte, que também atende pelo botão Ajuda dentro do app. Nos primeiros 7 dias o reembolso é integral, conforme o Código de Defesa do Consumidor.' },
+        { p: 'É grátis mesmo?', r: 'É. O Gestor está em fase aberta: tudo liberado, sem cartão e sem prazo para acabar. Você só entra com o e-mail.' },
+        { p: 'E se um dia virar pago?', r: 'Você será avisado com antecedência. A agenda que você já cadastrou continua sua, no aparelho e no seu Google Drive, e o backup segue funcionando.' },
         { p: 'Serve para qualquer tipo de evento?', r: 'Sim. Já vem com casamento, corporativo, show, feira, evento interno, workshop e outros — e o tipo é só uma cor e um rótulo, então você usa como quiser.' },
         { p: 'Funciona sem internet?', r: 'Funciona. No meio do evento, sem sinal, você cadastra, edita e lança gastos normalmente. Quando a conexão volta, o backup sobe sozinho.' },
         { p: 'Consigo importar minha planilha atual?', r: 'Planilha ainda não — mas a sua agenda sim. Exporte do Google Agenda, Outlook ou iPhone e importe o arquivo: os compromissos viram eventos, e você completa orçamento e gastos depois.' },
-        { p: 'Meus dados ficam disponíveis se eu cancelar?', r: 'Sim. A agenda continua visível no aparelho, o botão de backup continua funcionando e o arquivo no seu Google Drive é seu — continua lá independentemente da assinatura.' }
+        { p: 'Se eu parar de usar, perco meus dados?', r: 'Não. A agenda fica no seu aparelho, o botão de backup continua funcionando e o arquivo no seu Google Drive é seu.' }
       ]
     };
   }

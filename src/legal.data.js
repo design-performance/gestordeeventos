@@ -22,7 +22,9 @@ const TERMOS = {
       'A entrada é feita pelo seu e-mail: enviamos um link de acesso de uso único e, junto, um código pessoal da sua conta. Não existe senha. Você é responsável por manter seu e-mail e seu código em sigilo e por tudo que for feito a partir deles. É necessário ter 18 anos ou mais.',
       'A conta é de uso individual e pode ser usada em até 3 aparelhos. Para liberar um aparelho que você não usa mais ou trocar seu código, fale com o suporte pelo e-mail abaixo.'
     ]},
-    { t: '5. Teste grátis, planos e pagamento', ps: [
+    { t: '5. Fase gratuita, planos e pagamento', ps: [
+      'Neste momento o Gestor de Eventos está em fase aberta e gratuita: todos os recursos ficam liberados, sem cartão e sem prazo. Se no futuro passarmos a cobrar, avisaremos com pelo menos 30 dias de antecedência, e a agenda que você já cadastrou continua sua, no aparelho e no seu Google Drive.',
+      'As regras abaixo valem apenas se planos pagos forem oferecidos.',
       'O teste dura 7 dias e não pede cartão. Depois dele, cadastrar e editar eventos, painel financeiro, comparação de períodos, visão anual e relatório em PDF ficam disponíveis apenas nos planos pagos. Sua agenda já cadastrada continua visível, o Modo Dia D continua funcionando no dia do evento e o backup continua disponível.',
       'O pagamento é processado pela Asaas. Use no pagamento o mesmo e-mail da sua conta: é por ele que o acesso é liberado. Pix e cartão costumam liberar em poucos minutos; boleto, em até 3 dias úteis após o pagamento.',
       'No plano mensal o acesso vale por 1 mês e no anual por 12 meses a partir da confirmação. Se a cobrança escolhida no pagamento for recorrente, ela se repete até você cancelar; se for avulsa, o acesso termina no fim do período pago e você renova quando quiser. Os preços podem mudar; quando mudarem, avisamos com pelo menos 30 dias de antecedência e o novo valor só vale a partir da renovação seguinte.'
@@ -59,7 +61,8 @@ const PRIVACIDADE = {
     { t: '2. O que coletamos', ps: [
       'Seu e-mail, para criar e identificar sua conta e enviar o link de acesso. Um código pessoal da conta, gerado por nós. Um identificador aleatório de cada aparelho em que você entra (não é o número do aparelho nem nada que identifique você fora do app), usado só para aplicar o limite de 3 aparelhos. A data de validade do seu teste ou plano e o registro dos pagamentos confirmados (identificador do pagamento, valor e e-mail do pagador).',
       'Dados de cobrança, como cartão, CPF do pagador e endereço, são tratados diretamente pela Asaas: não recebemos nem guardamos número de cartão.',
-      'Não coletamos seus eventos, valores, clientes ou convidados. Esse conteúdo permanece no seu aparelho e, se você autorizar, na sua conta Google.'
+      'Não coletamos seus eventos, valores, clientes ou convidados. Esse conteúdo permanece no seu aparelho e, se você autorizar, na sua conta Google.',
+      'Estatísticas anônimas de uso: para saber o que melhorar, o aplicativo avisa nosso servidor quando algumas ações acontecem (abrir o app, criar um evento, abrir o painel, usar o Modo Dia D, gerar o relatório, importar agenda, fazer backup). O servidor só soma quantas vezes cada ação aconteceu por dia. Não enviamos nem guardamos seu e-mail, seu código, o conteúdo dos eventos ou qualquer dado que identifique você.'
     ]},
     { t: '3. Onde esses dados ficam e quem nos ajuda', ps: [
       'Os dados da conta ficam num banco de dados na Cloudflare (infraestrutura que também hospeda os serviços do Briefly, outro produto do mesmo responsável, em tabelas separadas). Os e-mails de acesso são enviados pela Brevo. Os pagamentos são processados pela Asaas. O site é hospedado no GitHub Pages. O backup opcional é gravado no Google Drive da sua própria conta.',
@@ -70,7 +73,7 @@ const PRIVACIDADE = {
       'Com essa permissão o aplicativo não lê, não lista e não altera nenhum outro arquivo seu. O conteúdo desse backup não é enviado para nós. Você pode revogar o acesso quando quiser em myaccount.google.com/permissions.'
     ]},
     { t: '5. Por que tratamos esses dados', ps: [
-      'Para executar o contrato de uso do aplicativo (entrada, teste, plano e limite de aparelhos), cumprir obrigações legais e fiscais ligadas aos pagamentos, e por interesse legítimo em manter o serviço seguro e funcionando. Comunicação de novidades só com o seu consentimento, que pode ser retirado a qualquer momento.'
+      'Para executar o contrato de uso do aplicativo (entrada, plano e limite de aparelhos), para entender de forma anônima quais recursos são usados e assim melhorar o aplicativo, cumprir obrigações legais e fiscais ligadas aos pagamentos, e por interesse legítimo em manter o serviço seguro e funcionando. Comunicação de novidades só com o seu consentimento, que pode ser retirado a qualquer momento.'
     ]},
     { t: '6. Seus direitos', ps: [
       'Pela Lei Geral de Proteção de Dados você pode pedir confirmação de tratamento, acesso, correção, portabilidade, anonimização, exclusão e informação sobre compartilhamento. Escreva para ' + LEGAL_CONTATO + ' e respondemos em até 15 dias.',

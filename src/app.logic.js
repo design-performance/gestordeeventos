@@ -4,7 +4,7 @@
 // Editável aqui; monte os HTMLs publicados com: python3 tools/build.py
 // =====================================================================
 
-const VERSAO = 'v18 · 27 nov 2026';
+const VERSAO = 'v19 · 9 dez 2026';
 
 /*@@LEGAL@@*/
 
@@ -349,6 +349,7 @@ class Component extends DCLogic {
         setTimeout(() => this.revalidar(), 1200);
       }
     } catch (e) {}
+    setTimeout(() => this.uso('app_aberto'), 2500);
     this._online = () => this.religar();
     window.addEventListener('online', this._online);
     this._vis = () => {
@@ -506,6 +507,17 @@ class Component extends DCLogic {
     return e && e.servidor ? 'Nosso servidor não respondeu agora. Seu código não está errado — tente de novo em alguns minutos.' : 'Falha de conexão. Tente de novo em instantes.';
   }
   contaSrv() { const c = lsJson(CONTA_KEY, null); return c && c.codigo ? c : null; }
+  // Plano livre (fase aberta, gratuita): sem prazo, sem planos e sem cobrança na tela.
+  livre() { const c = this.contaSrv(); return !!c && c.plano === 'livre'; }
+  // Contagem anônima de uso: manda só o tipo (ex.: "evento_criado"). Nenhum dado de evento, cliente ou conta.
+  // "app_aberto" conta no máximo 1 vez por dia por aparelho.
+  uso(tipo) {
+    try {
+      if (tipo === 'app_aberto') { const hj = isoLocal(new Date()); if (lsGet('gestor-eventos-uso-dia') === hj) return; lsSet('gestor-eventos-uso-dia', hj); }
+      if (!navigator.onLine) return;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ge-uso', tipo }), keepalive: true }).catch(() => {});
+    } catch (e) {}
+  }
   salvarConta(d) {
     const c = { email: d.email, codigo: d.codigo, plano: d.plano, expira: d.expira, vencido: !!d.vencido, em: Date.now() };
     lsSet(CONTA_KEY, JSON.stringify(c));
@@ -574,6 +586,7 @@ class Component extends DCLogic {
     const tourVisto = !!lsGet('gestor-eventos-tour');
     this.setState({ linkEnviando: false, licErro: '', loginErro: '', paywall: null, trocaPend: null, screen: 'app' });
     if (!tourVisto) setTimeout(() => this.setState({ tour: 0, tab: 'agenda', mode: 'mes' }), 700);
+    else if (d.plano === 'livre') this.aviso('Tudo certo! Pode usar à vontade, é gratuito.');
     else if (d.plano === 'teste' && !d.vencido) this.aviso('Tudo certo! Seu teste grátis está ativo.');
     else if (!d.vencido) this.aviso(estavaTravado ? 'Pagamento confirmado. Acesso liberado!' : 'Acesso liberado até ' + d.expira + '.');
     else this.aviso('Entrou na conta ' + d.email + '. O acesso está vencido.');
@@ -869,6 +882,7 @@ class Component extends DCLogic {
   }
   async pushDrive() {
     if (this.state.drive !== 'on') return;
+    if (!this._usoDrive) { this._usoDrive = true; this.uso('backup_drive'); }
     const body = JSON.stringify(this.dadosAtuais());
     try {
       let id = this.state.driveFileId;
@@ -902,6 +916,7 @@ class Component extends DCLogic {
     if (file.size > 15 * 1024 * 1024) { this.aviso('Arquivo grande demais (máximo 15 MB).'); return; }
     const fr = new FileReader();
     fr.onload = () => {
+      this.uso('importou_agenda');
       let lidos = [];
       try { lidos = lerIcs(String(fr.result || '')); } catch (e) {}
       if (!lidos.length) { this.setState({ dados: false }); this.aviso('Não encontramos compromissos nesse arquivo. Ele precisa ser um .ics exportado da agenda.'); return; }
@@ -972,6 +987,7 @@ class Component extends DCLogic {
     return r.itens.map(([h, t]) => ({ h: m2hm(hm2m(h) + desloc), t, done: false, feito: null }));
   }
   abrirDD(id) {
+    this.uso('diad_aberto');
     this.setState({ diaD: id, ddNovoH: '', ddNovoT: '', editing: null });
     clearInterval(this._ddT); this._ddT = setInterval(() => this.forceUpdate(), 30000);
     try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { this._wl = l; }).catch(() => {}); } catch (e) {}
@@ -1102,6 +1118,7 @@ class Component extends DCLogic {
       status: 'Planejado', gastos: [], checklist: [{ t: 'Briefing com cliente', done: false }]
     });
     ev.novo = true;
+    this.uso('evento_criado');
     const d = dt(dateIso);
     this.setState(s => ({ events: s.events.concat([ev]), editing: id, sel: dateIso, y: d.getFullYear(), m: d.getMonth(), mode: s.mode === 'ano' ? 'mes' : s.mode, tab: 'agenda' }));
   }
@@ -1577,7 +1594,8 @@ class Component extends DCLogic {
 
     // ---- faixa de conta (teste, plano vencendo, vencido)
     let faixa = null;
-    if (contaSt === 'Teste') faixa = { txt: restam === 0 ? 'Último dia de teste grátis' : 'Teste grátis · ' + plural(restam, 'dia restante', 'dias restantes'), cta: 'Ver planos', escura: false };
+    if (this.livre()) faixa = null;
+    else if (contaSt === 'Teste') faixa = { txt: restam === 0 ? 'Último dia de teste grátis' : 'Teste grátis · ' + plural(restam, 'dia restante', 'dias restantes'), cta: 'Ver planos', escura: false };
     else if (contaSt === 'Ativo' && restam <= 5) faixa = { txt: restam === 0 ? 'Seu plano vence hoje' : 'Seu plano vence em ' + plural(restam, 'dia'), cta: 'Renovar', escura: false };
     else if (contaSt === 'Vencido') faixa = { txt: this.pago() ? 'Seu plano venceu · a agenda segue visível' : 'Seu teste acabou · a agenda segue visível', cta: this.pago() ? 'Renovar' : 'Ver planos', escura: true };
 
@@ -1593,7 +1611,7 @@ class Component extends DCLogic {
     const mailto = (assunto, corpo) => 'mailto:' + SUPORTE + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo + '\n\n—\nConta: ' + (cs ? cs.email : 'sem conta') + '\nVersão: ' + VERSAO);
     const anosRelat = this.anosDisponiveis([S.relatMes.y, S.relatAno]);
     const legalDoc = S.legal === 'privacidade' ? PRIVACIDADE : TERMOS;
-    const contaPlanoTxt = !cs ? '' : (cs.plano === 'teste' ? 'Teste grátis' : cs.plano === 'anual' ? 'Plano anual' : cs.plano === 'mensal' ? 'Plano mensal' : 'Plano ' + cs.plano);
+    const contaPlanoTxt = !cs ? '' : (cs.plano === 'livre' ? 'Gratuito' : cs.plano === 'teste' ? 'Teste grátis' : cs.plano === 'anual' ? 'Plano anual' : cs.plano === 'mensal' ? 'Plano mensal' : 'Plano ' + cs.plano);
 
     return Object.assign({
       versao: VERSAO,
@@ -1644,7 +1662,7 @@ class Component extends DCLogic {
       onTrocaRecusar: () => this.setState({ trocaPend: null }),
       // relatório
       relatAberto: !!S.relat,
-      onAbrirRelat: () => this.setState({ relat: true, dados: false }),
+      onAbrirRelat: () => { this.uso('relatorio'); this.setState({ relat: true, dados: false }); },
       onFecharRelat: () => this.setState({ relat: false }),
       relatMesV: S.relatMes.y + '-' + S.relatMes.m,
       relatMesOpts: (() => { const o = []; anosRelat.forEach(y => MONTHS.forEach((mn, i) => o.push({ v: y + '-' + i, l: mn + ' ' + y }))); return o; })(),
@@ -1706,7 +1724,8 @@ class Component extends DCLogic {
       temConta: !!cs,
       contaEmail: cs ? cs.email : '',
       contaPlano: contaPlanoTxt,
-      contaValidade: cs ? (contaSt === 'Vencido' ? 'Venceu em ' + cs.expira : 'Válido até ' + cs.expira) : '',
+      contaValidade: cs ? (this.livre() ? 'acesso completo, sem prazo' : contaSt === 'Vencido' ? 'Venceu em ' + cs.expira : 'Válido até ' + cs.expira) : '',
+      mostrarPlanosConta: !!cs && !this.livre(),
       contaValCor: contaSt === 'Vencido' ? 'var(--danger-500)' : 'var(--gray-600)',
       contaCodigo: cs ? (S.verCodigo ? cs.codigo : 'GE-••••••') : '',
       verCodigoLabel: S.verCodigo ? 'Ocultar' : 'Mostrar',
@@ -1804,7 +1823,7 @@ class Component extends DCLogic {
       novoLabel: 'Novo evento em ' + dataLonga(S.sel.slice(0, 7) === iso(S.y, S.m, 1).slice(0, 7) ? S.sel : iso(S.y, S.m, 1)),
       tabs: [
         { label: 'Agenda', isCal: true, isDash: false, isMais: false, atual: S.tab === 'agenda' ? 'page' : 'false', fg: S.tab === 'agenda' ? 'var(--gray-900)' : 'var(--gray-500)', onPick: () => this.setState({ tab: 'agenda', dados: false }) },
-        { label: 'Painel', isCal: false, isDash: true, isMais: false, atual: S.tab === 'dash' ? 'page' : 'false', fg: S.tab === 'dash' ? 'var(--gray-900)' : 'var(--gray-500)', onPick: () => this.gate('painel', () => this.setState({ tab: 'dash', editing: null })) },
+        { label: 'Painel', isCal: false, isDash: true, isMais: false, atual: S.tab === 'dash' ? 'page' : 'false', fg: S.tab === 'dash' ? 'var(--gray-900)' : 'var(--gray-500)', onPick: () => this.gate('painel', () => { this.uso('painel_aberto'); this.setState({ tab: 'dash', editing: null }); }) },
         { label: 'Mais', isCal: false, isDash: false, isMais: true, atual: S.dados ? 'true' : 'false', fg: S.dados ? 'var(--gray-900)' : 'var(--gray-500)', onPick: () => this.setState({ dados: true, editing: null }) }
       ],
       periods: [['mes', 'Mês'], ['ano', 'Ano']].map(([k, label]) => Object.assign({ label, onPick: () => this.setState({ period: k }) }, seg(k, S.period))),

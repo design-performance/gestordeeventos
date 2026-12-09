@@ -1345,10 +1345,10 @@
               <button sc-camel-on-click="{{ onVerCodigo }}" style="border: none; background: none; padding: 8px 4px; font-size: 13px; font-weight: 600; color: var(--accent-700); cursor: pointer; text-decoration: underline;">{{ verCodigoLabel }}</button>
             </div>
             <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
-              <button sc-camel-on-click="{{ onPlanosConta }}" style="flex: 1 1 140px; padding: 11px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 13px; font-weight: 700; cursor: pointer;">{{ planosContaLabel }}</button>
+<sc-if value="{{ mostrarPlanosConta }}">              <button sc-camel-on-click="{{ onPlanosConta }}" style="flex: 1 1 140px; padding: 11px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 13px; font-weight: 700; cursor: pointer;">{{ planosContaLabel }}</button></sc-if>
               <button sc-camel-on-click="{{ onSair }}" style="flex: 1 1 100px; padding: 11px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13px; font-weight: 600; cursor: pointer;">Sair da conta</button>
             </div>
-            <div style="font-size: 12px; color: var(--gray-600); line-height: 1.5; margin-top: 8px;">Sair não apaga a agenda deste aparelho. Para cancelar, pedir reembolso ou liberar um aparelho, use os contatos abaixo.</div>
+            <div style="font-size: 12px; color: var(--gray-600); line-height: 1.5; margin-top: 8px;">Sair não apaga a agenda deste aparelho. Para liberar um aparelho ou trocar seu código, use os contatos abaixo.</div>
           </section>
         </sc-if>
 
@@ -1643,7 +1643,7 @@
         <div data-auth-sub="1" style="font-size: 14px; color: rgba(247,246,243,.8); line-height: 1.55; margin-top: 9px; max-width: 320px; text-wrap: pretty;">Sua agenda, seus custos e seu resultado do ano em um lugar só.</div>
         <div style="display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3);">
           <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: var(--accent-500);"></span>
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.03em; color: var(--gray-25);">7 dias grátis · sem cartão · sem senha</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.03em; color: var(--gray-25);">Grátis · sem cartão · sem senha</span>
         </div>
       </div>
 
