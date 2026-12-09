@@ -94,7 +94,7 @@ class Component extends DCLogic {
         { t: 'Não pedimos acesso aos seus arquivos do Drive — só a uma área reservada do app' },
         { t: 'Funciona sem internet: no meio do evento, sem sinal, continua tudo' },
         { t: 'Você baixa um backup em arquivo quando quiser' },
-        { t: 'Cancelou? Seus dados continuam com você: o backup segue disponível' }
+        { t: 'Parou de usar? Seus dados continuam com você: o backup segue disponível' }
       ],
       planos: [
         {
