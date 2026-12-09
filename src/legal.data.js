@@ -8,7 +8,7 @@ const TERMOS = {
   resumo: 'Em resumo: o Gestor de Eventos é uma ferramenta de organização. Os dados são seus e ficam com você. Não garantimos resultado de negócio, e você pode pedir reembolso em 7 dias.',
   secoes: [
     { t: '1. Quem oferece o serviço', ps: [
-      'O Gestor de Eventos é oferecido por Joander Rafael do Santos, pessoa física inscrita no CPF 087.147.286-48, com contato em ' + LEGAL_CONTATO + '. Ao criar uma conta ou usar o aplicativo, você concorda com estes termos.'
+      'O Gestor de Eventos é oferecido por Joander Rafael do Santos, pessoa física, com contato em ' + LEGAL_CONTATO + '. Ao criar uma conta ou usar o aplicativo, você concorda com estes termos.'
     ]},
     { t: '2. O que o serviço faz', ps: [
       'O aplicativo permite organizar eventos, registrar gastos, acompanhar tarefas e visualizar comparações de períodos. É uma ferramenta de apoio à organização: não presta consultoria contábil, financeira, tributária ou jurídica.',
@@ -55,7 +55,7 @@ const PRIVACIDADE = {
   resumo: 'Em resumo: seus eventos, clientes e valores não passam por servidor nosso. Ficam no seu aparelho e, se você autorizar, no seu Google Drive. Recebemos apenas o necessário para manter sua conta e a cobrança.',
   secoes: [
     { t: '1. Quem controla os dados', ps: [
-      'Para os dados da sua conta e da sua assinatura, o controlador é Joander Rafael do Santos, CPF 087.147.286-48, contato ' + LEGAL_CONTATO + '. Não há encarregado de dados designado por se tratar de operação individual de pequeno porte; os pedidos vão direto para esse e-mail.',
+      'Para os dados da sua conta e da sua assinatura, o controlador é Joander Rafael do Santos, pessoa física, contato ' + LEGAL_CONTATO + '. Não há encarregado de dados designado por se tratar de operação individual de pequeno porte; os pedidos vão direto para esse e-mail.',
       'Para os dados que você cadastra sobre seus clientes, convidados, fornecedores e equipe, o controlador é você. Você decide quais informações inserir, por quanto tempo mantê-las e para que usá-las. Nós apenas fornecemos a ferramenta.'
     ]},
     { t: '2. O que coletamos', ps: [
