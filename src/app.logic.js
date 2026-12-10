@@ -4,7 +4,7 @@
 // Editável aqui; monte os HTMLs publicados com: python3 tools/build.py
 // =====================================================================
 
-const VERSAO = 'v19 · 9 dez 2026';
+const VERSAO = 'v20 · 10 dez 2026';
 
 /*@@LEGAL@@*/
 
@@ -467,6 +467,12 @@ class Component extends DCLogic {
     if (this.state.salvo !== txt && !(ok && /Drive/.test(this.state.salvo) && this.state.drive === 'on')) this.setState({ salvo: txt });
     clearTimeout(this._dt);
     if (this.state.drive === 'on') this._dt = setTimeout(() => this.pushDrive(), 2000);
+    else this.conferirSujo();
+  }
+  assinatura() { return JSON.stringify([this.state.events, this.state.blocked, this.state.removidos]); }
+  conferirSujo() {
+    const sujo = !!lsGet('gestor-eventos-drive') && this.assinatura() !== lsGet('gestor-eventos-drive-ass');
+    if (sujo !== !!this.state.driveSujo) this.setState({ driveSujo: sujo });
   }
   // marca o evento como alterado agora (para a sincronização saber qual versão vale)
   mexer(id, fn) {
@@ -836,6 +842,12 @@ class Component extends DCLogic {
         client_id: cid, scope: DRIVE_SCOPE,
         callback: resp => {
           if (!resp || !resp.access_token) { this.setState({ drive: silencioso ? 'expirou' : 'erro' }); return; }
+          const oa = window.google.accounts.oauth2;
+          if (oa.hasGrantedAllScopes && !oa.hasGrantedAllScopes(resp, DRIVE_SCOPE)) {
+            this.setState({ drive: 'semperm', salvo: 'O Google não liberou o acesso ao Drive' });
+            if (!silencioso) this.aviso('Faltou marcar a permissão do Drive na tela do Google. Toque em Conectar de novo e deixe a caixa marcada.', null, 8000);
+            return;
+          }
           this._token = resp.access_token;
           this._tokenExp = Date.now() + ((+resp.expires_in || 3600) * 1000);
           lsSet('gestor-eventos-drive', '1');
@@ -856,12 +868,19 @@ class Component extends DCLogic {
     const o = opts || {};
     o.headers = Object.assign({ Authorization: 'Bearer ' + this._token }, o.headers || {});
     const r = await fetch(url, o);
-    if (r.status === 401 || r.status === 403) { const e = new Error('token'); e.token = true; throw e; }
+    if (r.status === 401) { const e = new Error('token'); e.token = true; throw e; }
+    if (r.status === 403) {
+      let motivo = ''; try { const j = await r.json(); motivo = ((j.error && j.error.errors && j.error.errors[0]) || {}).reason || ''; } catch (x) {}
+      const e = new Error('drive 403 ' + motivo);
+      if (/insufficient|forbidden|authError/i.test(motivo) || !motivo) { e.perm = true; }
+      throw e;
+    }
     if (!r.ok) throw new Error('drive ' + r.status);
     return r;
   }
   falhaDrive(e) {
     if (e && e.token) this.setState({ drive: 'expirou', salvo: 'Backup no Drive pausado: toque em Reconectar' });
+    else if (e && e.perm) this.setState({ drive: 'semperm', salvo: 'O Google não liberou o acesso ao Drive' });
     else this.setState({ drive: 'erro', salvo: 'Salvo neste aparelho (o Drive não respondeu)' });
   }
   async pullDrive() {
@@ -897,7 +916,8 @@ class Component extends DCLogic {
         await this.driveFetch('https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
       }
       const h = new Date();
-      this.setState({ salvo: 'Salvo no aparelho e no seu Drive às ' + pad2(h.getHours()) + ':' + pad2(h.getMinutes()) });
+      lsSet('gestor-eventos-drive-ass', this.assinatura());
+      this.setState({ driveSujo: false, salvo: 'Salvo no aparelho e no seu Drive às ' + pad2(h.getHours()) + ':' + pad2(h.getMinutes()) });
     } catch (e) { this.falhaDrive(e); }
   }
   baixarBackup() {
@@ -1604,7 +1624,7 @@ class Component extends DCLogic {
     const tr = S.tourRect || { top: 120, left: 16, h: 200, w: 340, rh: 800 };
     const embaixo = tr.top + tr.h + 230 < tr.rh;
 
-    const nuvemCor = S.drive === 'on' ? 'var(--success-500)' : (S.drive === 'erro' || S.drive === 'expirou' || S.drive === 'offline' ? 'var(--danger-500)' : 'var(--gray-500)');
+    const nuvemCor = S.drive === 'on' ? 'var(--success-500)' : (S.drive === 'erro' || S.drive === 'expirou' || S.drive === 'semperm' || S.drive === 'offline' ? 'var(--danger-500)' : 'var(--gray-500)');
     const acc = this.props.accent || '#12a594';
     const accPadrao = acc.toLowerCase() === '#12a594';
     const precoAnual = this.props.precoAnual || 'R$ 29', precoMensal = this.props.precoMensal || 'R$ 39,99';
@@ -1619,7 +1639,7 @@ class Component extends DCLogic {
       salvoTexto: S.salvo,
       nuvemColor: nuvemCor,
       nuvemAria: 'Seus dados e backup: ' + S.salvo,
-      backupPausado: S.drive === 'expirou' && S.screen === 'app',
+      backupPausado: (S.drive === 'expirou' || S.drive === 'semperm') && !!S.driveSujo && S.screen === 'app',
       onReconectar: () => this.connectDrive(),
       // tour
       tourOn: !!passo,
@@ -1712,14 +1732,15 @@ class Component extends DCLogic {
       onBaixarBackup: () => this.baixarBackup(),
       onEscolherArquivo: e => { this.restaurarBackup(e.target.files && e.target.files[0]); e.target.value = ''; },
       onEscolherIcs: e => { this.importarIcs(e.target.files && e.target.files[0]); e.target.value = ''; },
-      driveTitulo: S.drive === 'on' ? 'Google Drive conectado' : (S.drive === 'expirou' ? 'Backup no Drive pausado' : 'Backup no Google Drive'),
+      driveTitulo: S.drive === 'on' ? 'Google Drive conectado' : (S.drive === 'expirou' ? 'Backup no Drive pausado' : S.drive === 'semperm' ? 'Falta liberar o Drive' : 'Backup no Google Drive'),
       driveSub: S.drive === 'on'
         ? 'Cada alteração é copiada para uma área reservada do app na sua conta Google, invisível na navegação do Drive. Trocou de aparelho? Entre com o mesmo e-mail, conecte o mesmo Google e a agenda volta.'
+        : S.drive === 'semperm' ? 'Na tela do Google, deixe marcada a caixa que permite ao Gestor guardar a cópia no seu Drive. Sem ela o Google bloqueia o backup.'
         : (S.drive === 'expirou' ? 'O Google pede para confirmar o acesso de tempos em tempos. Toque em Reconectar: o que mudou no aparelho é juntado com o que já está no Drive, sem apagar nada.'
           : (S.drive === 'offline' ? 'Você está sem internet. A agenda continua salvando aqui no aparelho; conecte o Drive quando a conexão voltar.'
             : (S.drive === 'erro' ? 'Não conseguimos falar com o Google. Pode ser bloqueador de anúncios, rede da empresa ou internet instável. Enquanto isso, use "Baixar backup".'
               : 'Seus dados ficam no aparelho e, se você quiser, numa cópia no seu Drive — não em servidor nosso.'))),
-      driveBtnLabel: S.drive === 'on' ? 'Fazer backup agora' : (S.drive === 'conectando' ? 'Conectando...' : (S.drive === 'expirou' ? 'Reconectar o Google Drive' : (S.drive === 'erro' ? 'Tentar de novo' : 'Conectar com o Google'))),
+      driveBtnLabel: S.drive === 'on' ? 'Fazer backup agora' : (S.drive === 'conectando' ? 'Conectando...' : (S.drive === 'expirou' ? 'Reconectar o Google Drive' : S.drive === 'semperm' ? 'Conectar de novo' : (S.drive === 'erro' ? 'Tentar de novo' : 'Conectar com o Google'))),
       onDriveBtn: () => (this.state.drive === 'on' ? (this.tokenOk() ? this.pushDrive() : this.connectDrive()) : this.connectDrive()),
       temConta: !!cs,
       contaEmail: cs ? cs.email : '',

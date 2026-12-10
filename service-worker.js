@@ -1,7 +1,7 @@
 // Gestor de Eventos — cache offline.
 // Páginas: rede primeiro (pega versão nova), cache se estiver sem internet.
 // Demais arquivos: cache primeiro. Troque a VERSAO a cada publicação.
-const VERSAO = 'v19-2026-12-09';
+const VERSAO = 'v20-2026-12-10';
 const CACHE = 'gestor-eventos-' + VERSAO;
 const ASSETS = ['./', './index.html', './app.html', './termos.html', './privacidade.html', './manifest.webmanifest', './icone-192.png', './icone-512.png'];
 
