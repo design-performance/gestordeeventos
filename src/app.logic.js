@@ -4,7 +4,7 @@
 // Editável aqui; monte os HTMLs publicados com: python3 tools/build.py
 // =====================================================================
 
-const VERSAO = 'v22 · 10 dez 2026';
+const VERSAO = 'v23 · 10 dez 2026';
 
 /*@@LEGAL@@*/
 
@@ -1690,8 +1690,16 @@ class Component extends DCLogic {
       onPedirLink: () => this.pedirLink(),
       onEntrarCodigo: () => {
         if (!S.termos) { this.setState({ loginErro: 'Marque "Li e aceito os Termos" para continuar.' }); return; }
+        // 6 números = código que chegou no e-mail (precisa do e-mail junto)
+        const so = String(S.loginCodigo || '').toUpperCase().replace(/^GE-?/, '').replace(/[^0-9A-Z]/g, '');
+        if (/^\d{6}$/.test(so)) {
+          const em = (S.loginEmail || '').trim().toLowerCase();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { this.setState({ loginErro: 'Esse é o código de 6 números do e-mail. Digite também o e-mail que recebeu o código.' }); return; }
+          this.setState({ pinEnviado: em, loginPin: so }, () => this.entrarConta('pin', so));
+          return;
+        }
         const c = this.normalizarCodigo(S.loginCodigo);
-        if (!/^GE-[A-Z0-9]{6}$/.test(c)) { this.setState({ loginErro: 'O código tem o formato GE-XXXXXX. Ele vem no e-mail de acesso.' }); return; }
+        if (!/^GE-[A-Z0-9]{6}$/.test(c)) { this.setState({ loginErro: 'Digite o código de 6 números que chegou no e-mail (com o seu e-mail) ou o código pessoal GE-XXXXXX.' }); return; }
         this.entrarConta('code', c);
       },
       linkLabel: S.linkEnviando ? 'Enviando...' : 'Receber código de acesso',
@@ -1704,7 +1712,7 @@ class Component extends DCLogic {
       pinLabel: S.linkEnviando ? 'Conferindo...' : 'Entrar',
       onReenviarPin: () => this.pedirLink(),
       onTrocarEmail: () => this.setState({ pinEnviado: '', loginPin: '', loginErro: '' }),
-      onModoCodigo: () => this.setState({ loginModo: 'codigo', loginErro: '' }),
+      onModoCodigo: () => this.setState({ loginModo: 'codigo', loginErro: '', pinEnviado: '' }),
       onModoEmail: () => this.setState({ loginModo: 'email', loginErro: '' }),
       codigoLabel: S.linkEnviando ? 'Conferindo...' : 'Entrar com código',
       temLinkMsg: !!S.linkMsg, linkMsg: S.linkMsg || '',
