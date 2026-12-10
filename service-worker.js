@@ -1,9 +1,9 @@
 // Gestor de Eventos — cache offline.
 // Páginas: rede primeiro (pega versão nova), cache se estiver sem internet.
 // Demais arquivos: cache primeiro. Troque a VERSAO a cada publicação.
-const VERSAO = 'v20-2026-12-10';
+const VERSAO = 'v20b-2026-12-10';
 const CACHE = 'gestor-eventos-' + VERSAO;
-const ASSETS = ['./', './index.html', './app.html', './termos.html', './privacidade.html', './manifest.webmanifest', './icone-192.png', './icone-512.png'];
+const ASSETS = ['./', './index.html', './app.html', './termos.html', './privacidade.html', './manifest.webmanifest', './icone-192.png', './icone-512.png', './favicon.svg', './favicon-32.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

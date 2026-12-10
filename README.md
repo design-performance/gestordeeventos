@@ -2,15 +2,22 @@
 
 App (PWA) para quem produz eventos: agenda, valor fechado e gastos por evento, checklist, Modo Dia D para o dia do evento e painel financeiro comparando períodos.
 
+![Gestor de Eventos](og-gestor.png)
+
+> **Fase aberta e gratuita (desde a v19, dez/2026):** todos os recursos liberados, sem cartão e sem prazo. Em troca, o app conta usos de forma anônima para entendermos o que as pessoas realmente usam.
+
 **No ar:** <https://design-performance.github.io/gestordeeventos/> (landing) · [`/app.html`](https://design-performance.github.io/gestordeeventos/app.html) (app)
 
 ## Como funciona
 
 - **Dados do usuário ficam no aparelho** (localStorage), salvos automaticamente a cada alteração. Backup opcional no Google Drive do próprio usuário (pasta reservada do app, escopo `drive.appdata`), com junção automática entre aparelhos: por evento vale a versão mais recente e as exclusões viajam junto.
-- **Conta e acesso** passam pelo Worker na Cloudflare (`ge-entrar`, `ge-login-token`, `ge-validate`): link mágico por e-mail, código pessoal `GE-XXXXXX`, teste de 7 dias, limite de 3 aparelhos. O app só confia no que o servidor diz: não existe licença gerada no aparelho.
-- **Pagamento** pelos links do Asaas (anual e mensal). O webhook do Worker libera o plano pelo e-mail do pagador; o app confere sozinho enquanto a tela de planos está aberta.
+- **Conta e acesso** passam pelo Worker na Cloudflare (`ge-entrar`, `ge-login-token`, `ge-validate`): link mágico por e-mail, código pessoal `GE-XXXXXX`, limite de 3 aparelhos. Com `GE_GRATIS = true` no Worker, toda conta nova entra no plano `livre` (sem prazo) e contas antigas em `teste` são convertidas. O app só confia no que o servidor diz: não existe licença gerada no aparelho.
+- **Uso anônimo** (`ge-uso`): o app manda só o tipo de ação, sem e-mail nem dados de evento, e o Worker soma por dia na tabela `ge_uso` do D1. Tipos: `app_aberto` (1× por dia por aparelho), `evento_criado`, `painel_aberto`, `diad_aberto`, `relatorio`, `importou_agenda`, `backup_drive`. Limite de 120 chamadas por IP por hora.
+- **Backup no Drive:** o acesso do Google dura cerca de 1 hora e o navegador do celular bloqueia a renovação automática. Por isso o app só mostra a faixa "Tem alteração salva só neste aparelho" quando existe mudança ainda não copiada (comparando com a última cópia enviada), e avisa quando a permissão do Drive não foi marcada na tela do Google (estado `semperm`).
+- **Pagamento** (desligado na fase gratuita): links do Asaas (anual e mensal) e webhook do Worker que libera o plano pelo e-mail do pagador. O código continua no app para quando houver planos pagos.
 - **Sem IA.** O Worker é compartilhado com o Briefly (que usa Gemini), mas nenhuma rota do Gestor chama IA.
 - **Instalável e offline:** `manifest.webmanifest` + `service-worker.js` (páginas: rede primeiro; resto: cache).
+- **Compartilhamento e aba:** cada página publicada tem no `<head>` estático título, descrição, ícone da aba e o cartão de compartilhamento (Open Graph/Twitter) com `og-gestor.png`. Esse bloco fica entre `<!--seo-->` e `<!--/seo-->` e é gerado pelo `tools/build.py` (textos no dicionário `SEO`). Precisa estar no HTML estático porque WhatsApp, Instagram e Google não rodam JavaScript.
 
 ## Estrutura
 
@@ -23,6 +30,9 @@ App (PWA) para quem produz eventos: agenda, valor fechado e gastos por evento, c
 | `src/legal.data.js` | Textos de Termos e Privacidade — fonte única, usada pelo app e pelas páginas |
 | `tools/build.py` | Injeta `src/` nos pacotes publicados |
 | `manifest.webmanifest`, `service-worker.js`, `icone-*.png` | PWA |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Ícone da aba e da tela inicial do iPhone |
+| `og-gestor.png` | Cartão de compartilhamento (1200×630) |
+| `tools/og/` | Fontes do cartão e do ícone (`og.html` usa Space Grotesk, Newsreader e IBM Plex Mono do `@fontsource`; renderize com Playwright em 1200×630) |
 
 ## Editar e publicar
 
@@ -38,6 +48,9 @@ python3 -m http.server 8000      # abra http://localhost:8000/app.html
 O GitHub Pages publica a `main` (raiz) em alguns minutos. Quem já tem o app aberto pega a versão nova na próxima vez que abrir.
 
 ## Histórico
+
+- **v20 (10/12/2026)** — backup do Drive sem alarme falso (faixa neutra só com alteração pendente, aviso de permissão não marcada, 403 deixa de contar como acesso expirado); ícone da aba, cartão de compartilhamento e `<head>` com descrição em todas as páginas; CPF removido dos textos legais.
+- **v19 (09/12/2026)** — Gestor gratuito (fase aberta): plano `livre`, landing "De graça. De verdade.", FAQ "É grátis mesmo?", Termos com seção "Fase gratuita, planos e pagamento", contagem anônima de uso.
 
 - **v18 (27/11/2026)** — revisão completa após teste com 6 perfis de usuário: salvamento automático (antes não salvava), instalação/offline, valores no formato brasileiro, proteção contra dados malformados, fuso horário local, Dia D que nunca trava, acesso decidido só pelo servidor, liberação automática após pagamento, painel com período atual e contas corrigidas, importação .ics com recorrência e eventos de vários dias, desfazer importação/exclusão, confirmação de exclusão, acessibilidade (teclado, leitor de tela, contraste, foco, Esc), tela "Mais" com conta, backup e suporte, textos legais atualizados.
 - v17 (24/10/2026) — versão anterior.

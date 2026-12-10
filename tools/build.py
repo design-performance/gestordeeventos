@@ -14,6 +14,51 @@ import json, os, re, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(RAIZ, 'src')
 
+URL = 'https://design-performance.github.io/gestordeeventos/'
+DESC = 'Agenda, valor fechado e gastos de cada evento, checklist, Modo Dia D e painel financeiro. Grátis, sem cartão, e os dados ficam no seu aparelho.'
+
+# Título e descrição por página (vão no <head> estático: é o que WhatsApp, Instagram e Google leem)
+SEO = {
+    'index.html': ('Gestor de Eventos · agenda e custos para quem produz eventos', DESC),
+    'app.html': ('Gestor de Eventos', DESC),
+    'termos.html': ('Termos de uso · Gestor de Eventos', 'Termos de uso do Gestor de Eventos.'),
+    'privacidade.html': ('Política de privacidade · Gestor de Eventos', 'Como o Gestor de Eventos trata os seus dados.'),
+}
+
+
+def cabecalho(pub):
+    titulo, desc = SEO[pub]
+    url = URL + ('' if pub == 'index.html' else pub)
+    img = URL + 'og-gestor.png'
+    return f'''<!--seo-->
+  <title>{titulo}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{url}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0e0d0c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Gestor de Eventos">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{titulo}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="{img}">
+  <meta property="og:image:secure_url" content="{img}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gestor de Eventos: seu evento organizado, seus números sob controle.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{titulo}">
+  <meta name="twitter:description" content="{desc}">
+  <meta name="twitter:image" content="{img}">
+  <!--/seo-->'''
+
+
 PAGINAS = [
     # (arquivo publicado, template, lógica)
     ('app.html', 'app.template.html', 'app.logic.js'),
@@ -39,6 +84,10 @@ def montar(pub, tpl, logic):
     if not padrao.search(html):
         sys.exit(f'{pub}: bloco __bundler/template não encontrado.')
     html = padrao.sub(lambda m: m.group(1) + js + m.group(3), html, count=1)
+    # <head> estático (título, ícone da aba, cartão de compartilhamento)
+    html = re.sub(r'\s*<!--seo-->.*?<!--/seo-->', '', html, flags=re.S)
+    html = re.sub(r'\s*<title>.*?</title>', '', html, count=1, flags=re.S)
+    html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + cabecalho(pub), 1)
     open(caminho, 'w', encoding='utf-8').write(html)
     print(f'{pub}: ok ({len(html)//1024} KB)')
 
