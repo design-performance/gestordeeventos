@@ -5,7 +5,7 @@ const LEGAL_CONTATO = 'joandersantos@outlook.com';
 
 const TERMOS = {
   titulo: 'Termos de uso',
-  resumo: 'Em resumo: o Gestor de Eventos é uma ferramenta de organização. Os dados são seus e ficam com você. Não garantimos resultado de negócio, e você pode pedir reembolso em 7 dias.',
+  resumo: 'Em resumo: o Gestor de Eventos é uma ferramenta de organização. Os dados são seus e ficam com você. Não garantimos resultado de negócio. Hoje o uso é gratuito, sem cartão e sem prazo.',
   secoes: [
     { t: '1. Quem oferece o serviço', ps: [
       'O Gestor de Eventos é oferecido por Joander Rafael do Santos, pessoa física, com contato em ' + LEGAL_CONTATO + '. Ao criar uma conta ou usar o aplicativo, você concorda com estes termos.'
