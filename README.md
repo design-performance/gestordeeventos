@@ -49,6 +49,8 @@ O GitHub Pages publica a `main` (raiz) em alguns minutos. Quem já tem o app abe
 
 ## Histórico
 
+- **v23 (10/12/2026)** — "Já tenho um código" aceita o código de 6 números do e-mail (com o e-mail junto) e o código pessoal GE-XXXXXX no mesmo campo; antes o código do e-mail digitado ali dava "Código não encontrado".
+
 - **v22 (10/12/2026)** — entrada com código de 6 números enviado por e-mail (funciona no celular e no computador), tela de entrada em duas etapas (e-mail → código, com envio automático ao completar os 6 números).
 
 - **v21 (10/12/2026)** — sai o backup no Google Drive (no celular o navegador bloqueava a renovação e o app pedia login do Google a cada abertura); entra "Guardar cópia da agenda" com menu de compartilhar no celular, lembrete discreto e "Último backup" em Mais. Seletores Mês/Semana/Ano/Lista e Mês/Ano em trilho segmentado; no desktop, Semana, Ano e Lista usam a largura toda. Landing, Termos e Privacidade sem menção ao Drive.
