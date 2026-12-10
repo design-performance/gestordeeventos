@@ -1699,24 +1699,33 @@
           <span sc-camel-on-click="{{ onTermos }}" style="font-size: 14px; color: var(--gray-700); line-height: 1.5; cursor: pointer;">Li e aceito os <a href="termos.html" sc-camel-on-click="{{ onAbrirTermos }}">Termos de uso</a> e a <a href="privacidade.html" sc-camel-on-click="{{ onAbrirPrivacidade }}">Política de privacidade</a>.</span>
         </div>
 
-        <div role="group" aria-label="Como entrar" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 18px; border-radius: 999px; background: var(--gray-50); border: 1px solid var(--border-default);">
-          <sc-for list="{{ loginTabs }}" as="lt" hint-placeholder-count="2">
-            <button sc-camel-on-click="{{ lt.pick }}" aria-pressed="{{ lt.pressed }}" style="padding: 11px 6px; border: none; border-radius: 999px; background: {{ lt.bg }}; color: {{ lt.fg }}; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 200ms;">{{ lt.label }}</button>
-          </sc-for>
-        </div>
-        <sc-if value="{{ loginModoEmail }}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{ etapaEmail }}" hint-placeholder-val="{{ true }}">
           <label style="display: flex; flex-direction: column; gap: 5px; margin-top: 18px;">
             <span class="sr-only">Seu e-mail</span>
-            <input type="email" inputmode="email" autocomplete="email" value="{{ loginEmail }}" sc-camel-on-change="{{ chLoginEmail }}" placeholder="Seu e-mail" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 14px; padding: 15px 16px; font-size: 16px; background: var(--gray-0); color: var(--text-primary);">
+            <input type="email" inputmode="email" autocomplete="email" value="{{ loginEmail }}" sc-camel-on-change="{{ chLoginEmail }}" placeholder="Seu e-mail" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 14px; padding: 15px 16px; font-size: 16px; background: var(--gray-0);">
           </label>
           <button sc-camel-on-click="{{ onPedirLink }}" style="width: 100%; margin-top: 10px; padding: 15px 0; border: none; border-radius: 999px; background: {{ entrarBg }}; color: {{ entrarFg }}; font-size: 15px; font-weight: 700; cursor: pointer;">{{ linkLabel }}</button>
+          <button sc-camel-on-click="{{ onModoCodigo }}" style="border: none; background: none; padding: 8px 2px; font-size: 13.5px; font-weight: 600; color: var(--accent-700); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; margin-top: 6px;">Tenho um código GE-XXXXXX</button>
+        </sc-if>
+        <sc-if value="{{ etapaPin }}">
+          <div style="box-sizing: border-box; width: 100%; margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: var(--accent-25); border: 1px solid var(--accent-100); font-size: 14px; line-height: 1.55; color: var(--accent-900); text-wrap: pretty;">Mandamos um código de 6 números para <strong>{{ pinEmail }}</strong>. Pode abrir o e-mail no celular e digitar aqui. Não chegou? Olhe o spam ou as promoções.</div>
+          <label style="display: flex; flex-direction: column; gap: 5px; margin-top: 12px;">
+            <span class="sr-only">Código de 6 números</span>
+            <input data-pin="1" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{ loginPin }}" sc-camel-on-change="{{ chLoginPin }}" placeholder="000000" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 14px; padding: 15px 16px; font-size: 16px; background: var(--gray-0); text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 28px; letter-spacing: 0.4em; padding: 14px 16px 14px calc(16px + 0.4em);">
+          </label>
+          <button sc-camel-on-click="{{ onEntrarPin }}" style="width: 100%; margin-top: 10px; padding: 15px 0; border: none; border-radius: 999px; background: {{ entrarBg }}; color: {{ entrarFg }}; font-size: 15px; font-weight: 700; cursor: pointer;">{{ pinLabel }}</button>
+          <div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; flex-wrap: wrap;">
+            <button sc-camel-on-click="{{ onReenviarPin }}" style="border: none; background: none; padding: 8px 2px; font-size: 13.5px; font-weight: 600; color: var(--accent-700); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;">Mandar outro código</button>
+            <button sc-camel-on-click="{{ onTrocarEmail }}" style="border: none; background: none; padding: 8px 2px; font-size: 13.5px; font-weight: 600; color: var(--accent-700); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;">Trocar e-mail</button>
+          </div>
         </sc-if>
         <sc-if value="{{ loginModoCodigo }}">
           <label style="display: flex; flex-direction: column; gap: 5px; margin-top: 18px;">
             <span class="sr-only">Código de acesso</span>
-            <input value="{{ loginCodigo }}" sc-camel-on-change="{{ chLoginCodigo }}" placeholder="GE-XXXXXX" autocapitalize="characters" autocomplete="one-time-code" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 14px; padding: 15px 16px; font-size: 16px; background: var(--gray-0); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.06em;">
+            <input value="{{ loginCodigo }}" sc-camel-on-change="{{ chLoginCodigo }}" placeholder="GE-XXXXXX" autocapitalize="characters" style="width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); border-radius: 14px; padding: 15px 16px; font-size: 16px; background: var(--gray-0);">
           </label>
           <button sc-camel-on-click="{{ onEntrarCodigo }}" style="width: 100%; margin-top: 10px; padding: 15px 0; border: none; border-radius: 999px; background: {{ entrarBg }}; color: {{ entrarFg }}; font-size: 15px; font-weight: 700; cursor: pointer;">{{ codigoLabel }}</button>
+          <button sc-camel-on-click="{{ onModoEmail }}" style="border: none; background: none; padding: 8px 2px; font-size: 13.5px; font-weight: 600; color: var(--accent-700); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; margin-top: 6px;">Entrar com o e-mail</button>
         </sc-if>
         <div role="alert" aria-live="assertive">
           <sc-if value="{{ temEntrarErro }}">
@@ -1728,7 +1737,7 @@
             <div style="margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--success-100); border: 1px solid var(--success-500); font-size: 14px; line-height: 1.55; color: var(--gray-900); text-wrap: pretty;">{{ linkMsg }}</div>
           </sc-if>
         </div>
-        <div style="font-size: 13px; color: var(--gray-600); line-height: 1.5; margin-top: 12px; text-wrap: pretty;">Sem senha: mandamos um link de acesso para o seu e-mail. O backup da agenda fica em Mais, dentro do app.</div>
+        <div style="font-size: 13px; color: var(--gray-600); line-height: 1.5; margin-top: 12px; text-wrap: pretty;">Sem senha: a cada entrada mandamos um código para o seu e-mail. Funciona no celular e no computador.</div>
         <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--gray-600); margin-top: 16px;">{{ versao }}</div>
       </div>
     </div>

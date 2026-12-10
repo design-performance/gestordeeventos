@@ -4,7 +4,7 @@
 // Editável aqui; monte os HTMLs publicados com: python3 tools/build.py
 // =====================================================================
 
-const VERSAO = 'v21 · 10 dez 2026';
+const VERSAO = 'v22 · 10 dez 2026';
 
 /*@@LEGAL@@*/
 
@@ -551,14 +551,25 @@ class Component extends DCLogic {
     this.setState({ linkEnviando: true, loginErro: '', linkMsg: '' });
     try {
       const d = await this.api('ge-entrar', { email });
-      if (d.ok) this.setState({ linkEnviando: false, linkMsg: 'Pronto! Mandamos um link para ' + email + '. Abra o e-mail neste aparelho e toque em "Entrar". Não chegou em 2 minutos? Olhe o spam ou as promoções.' });
-      else this.setState({ linkEnviando: false, loginErro: d.motivo || d.error || 'Não foi possível enviar o link. Tente de novo.' });
+      if (d.ok) {
+        this.setState({ linkEnviando: false, pinEnviado: email, loginPin: '', linkMsg: '' });
+        setTimeout(() => { const i = document.querySelector('[data-pin]'); if (i) i.focus(); }, 80);
+      }
+      else this.setState({ linkEnviando: false, loginErro: d.motivo || d.error || 'Não foi possível enviar o código. Tente de novo.' });
     } catch (e) { this.setState({ linkEnviando: false, loginErro: this.erroRede(e) }); }
+  }
+  entrarPin(valor) {
+    const pin = String(valor != null ? valor : this.state.loginPin || '').replace(/\D/g, '');
+    if (pin.length !== 6) { this.setState({ loginErro: 'Digite os 6 números do código que chegou no e-mail.' }); return; }
+    if (this.state.linkEnviando) return;
+    this.entrarConta('pin', pin);
   }
   async entrarConta(tipo, valor) {
     this.setState({ linkEnviando: true, loginErro: '', licErro: '' });
     try {
-      const d = await this.api(tipo === 'token' ? 'ge-login-token' : 'ge-validate', tipo === 'token' ? { token: valor } : { code: valor });
+      const d = tipo === 'pin'
+        ? await this.api('ge-login-pin', { email: this.state.pinEnviado, pin: valor })
+        : await this.api(tipo === 'token' ? 'ge-login-token' : 'ge-validate', tipo === 'token' ? { token: valor } : { code: valor });
       if (d.valid) {
         const atual = this.contaSrv();
         if (atual && atual.email && d.email && atual.email !== d.email) {
@@ -577,7 +588,7 @@ class Component extends DCLogic {
     const estavaTravado = this.locked();
     this.salvarConta(d);
     const tourVisto = !!lsGet('gestor-eventos-tour');
-    this.setState({ linkEnviando: false, licErro: '', loginErro: '', paywall: null, trocaPend: null, screen: 'app' });
+    this.setState({ linkEnviando: false, licErro: '', loginErro: '', paywall: null, trocaPend: null, screen: 'app', pinEnviado: '', loginPin: '' });
     if (!tourVisto) setTimeout(() => this.setState({ tour: 0, tab: 'agenda', mode: 'mes' }), 700);
     else if (d.plano === 'livre') this.aviso('Tudo certo! Pode usar à vontade, é gratuito.');
     else if (d.plano === 'teste' && !d.vencido) this.aviso('Tudo certo! Seu teste grátis está ativo.');
@@ -1683,7 +1694,18 @@ class Component extends DCLogic {
         if (!/^GE-[A-Z0-9]{6}$/.test(c)) { this.setState({ loginErro: 'O código tem o formato GE-XXXXXX. Ele vem no e-mail de acesso.' }); return; }
         this.entrarConta('code', c);
       },
-      linkLabel: S.linkEnviando ? 'Enviando...' : 'Receber link de acesso',
+      linkLabel: S.linkEnviando ? 'Enviando...' : 'Receber código de acesso',
+      etapaEmail: S.loginModo !== 'codigo' && !S.pinEnviado,
+      etapaPin: S.loginModo !== 'codigo' && !!S.pinEnviado,
+      pinEmail: S.pinEnviado || '',
+      loginPin: S.loginPin || '',
+      chLoginPin: e => { const v = String(e.target.value || '').replace(/\D/g, '').slice(0, 6); this.setState({ loginPin: v, loginErro: '' }); if (v.length === 6) this.entrarPin(v); },
+      onEntrarPin: () => this.entrarPin(),
+      pinLabel: S.linkEnviando ? 'Conferindo...' : 'Entrar',
+      onReenviarPin: () => this.pedirLink(),
+      onTrocarEmail: () => this.setState({ pinEnviado: '', loginPin: '', loginErro: '' }),
+      onModoCodigo: () => this.setState({ loginModo: 'codigo', loginErro: '' }),
+      onModoEmail: () => this.setState({ loginModo: 'email', loginErro: '' }),
       codigoLabel: S.linkEnviando ? 'Conferindo...' : 'Entrar com código',
       temLinkMsg: !!S.linkMsg, linkMsg: S.linkMsg || '',
       loginTabs: [['email', 'Entrar por e-mail'], ['codigo', 'Tenho um código']].map(([k, label]) => { const on = (S.loginModo === 'codigo' ? 'codigo' : 'email') === k; return { label, pressed: on ? 'true' : 'false', bg: on ? 'var(--gray-900)' : 'transparent', fg: on ? 'var(--gray-25)' : 'var(--gray-600)', pick: () => this.setState({ loginModo: k, loginErro: '', linkMsg: '' }) }; }),
