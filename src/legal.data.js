@@ -15,15 +15,15 @@ const TERMOS = {
       'Os números apresentados servem para a sua gestão e não substituem escrituração contábil nem documento fiscal.'
     ]},
     { t: '3. Onde seus dados ficam', ps: [
-      'As informações que você cadastra são gravadas no seu próprio aparelho e, se você autorizar, copiadas para uma área reservada do aplicativo dentro do seu Google Drive. Não mantemos servidor com os seus eventos, clientes, convidados ou valores.',
-      'Por isso, guardar backup é sua responsabilidade. Se você limpar os dados do navegador, trocar de aparelho sem backup, perder o acesso à sua conta Google ou desinstalar o aplicativo, as informações podem ser perdidas de forma definitiva e não temos como recuperá-las. O aplicativo oferece o backup no Google Drive e o botão "Baixar backup" justamente para isso.'
+      'As informações que você cadastra são gravadas no seu próprio aparelho. Não mantemos servidor com os seus eventos, clientes, convidados ou valores.',
+      'Por isso, guardar backup é sua responsabilidade. Se você limpar os dados do navegador, trocar de aparelho sem backup ou desinstalar o aplicativo, as informações podem ser perdidas de forma definitiva e não temos como recuperá-las. O aplicativo oferece o botão "Guardar cópia da agenda" justamente para isso: ele gera um arquivo que você salva onde preferir e restaura quando precisar.'
     ]},
     { t: '4. Sua conta', ps: [
       'A entrada é feita pelo seu e-mail: enviamos um link de acesso de uso único e, junto, um código pessoal da sua conta. Não existe senha. Você é responsável por manter seu e-mail e seu código em sigilo e por tudo que for feito a partir deles. É necessário ter 18 anos ou mais.',
       'A conta é de uso individual e pode ser usada em até 3 aparelhos. Para liberar um aparelho que você não usa mais ou trocar seu código, fale com o suporte pelo e-mail abaixo.'
     ]},
     { t: '5. Fase gratuita, planos e pagamento', ps: [
-      'Neste momento o Gestor de Eventos está em fase aberta e gratuita: todos os recursos ficam liberados, sem cartão e sem prazo. Se no futuro passarmos a cobrar, avisaremos com pelo menos 30 dias de antecedência, e a agenda que você já cadastrou continua sua, no aparelho e no seu Google Drive.',
+      'Neste momento o Gestor de Eventos está em fase aberta e gratuita: todos os recursos ficam liberados, sem cartão e sem prazo. Se no futuro passarmos a cobrar, avisaremos com pelo menos 30 dias de antecedência, e a agenda que você já cadastrou continua sua, no aparelho e nas cópias que você guardou.',
       'As regras abaixo valem apenas se planos pagos forem oferecidos.',
       'O teste dura 7 dias e não pede cartão. Depois dele, cadastrar e editar eventos, painel financeiro, comparação de períodos, visão anual e relatório em PDF ficam disponíveis apenas nos planos pagos. Sua agenda já cadastrada continua visível, o Modo Dia D continua funcionando no dia do evento e o backup continua disponível.',
       'O pagamento é processado pela Asaas. Use no pagamento o mesmo e-mail da sua conta: é por ele que o acesso é liberado. Pix e cartão costumam liberar em poucos minutos; boleto, em até 3 dias úteis após o pagamento.',
@@ -52,7 +52,7 @@ const TERMOS = {
 
 const PRIVACIDADE = {
   titulo: 'Política de privacidade',
-  resumo: 'Em resumo: seus eventos, clientes e valores não passam por servidor nosso. Ficam no seu aparelho e, se você autorizar, no seu Google Drive. Recebemos apenas o necessário para manter sua conta e a cobrança.',
+  resumo: 'Em resumo: seus eventos, clientes e valores não passam por servidor nosso. Ficam no seu aparelho. Recebemos apenas o necessário para manter sua conta e a cobrança.',
   secoes: [
     { t: '1. Quem controla os dados', ps: [
       'Para os dados da sua conta e da sua assinatura, o controlador é Joander Rafael do Santos, pessoa física, contato ' + LEGAL_CONTATO + '. Não há encarregado de dados designado por se tratar de operação individual de pequeno porte; os pedidos vão direto para esse e-mail.',
@@ -65,12 +65,12 @@ const PRIVACIDADE = {
       'Estatísticas anônimas de uso: para saber o que melhorar, o aplicativo avisa nosso servidor quando algumas ações acontecem (abrir o app, criar um evento, abrir o painel, usar o Modo Dia D, gerar o relatório, importar agenda, fazer backup). O servidor só soma quantas vezes cada ação aconteceu por dia. Não enviamos nem guardamos seu e-mail, seu código, o conteúdo dos eventos ou qualquer dado que identifique você.'
     ]},
     { t: '3. Onde esses dados ficam e quem nos ajuda', ps: [
-      'Os dados da conta ficam num banco de dados na Cloudflare (infraestrutura que também hospeda os serviços do Briefly, outro produto do mesmo responsável, em tabelas separadas). Os e-mails de acesso são enviados pela Brevo. Os pagamentos são processados pela Asaas. O site é hospedado no GitHub Pages. O backup opcional é gravado no Google Drive da sua própria conta.',
+      'Os dados da conta ficam num banco de dados na Cloudflare (infraestrutura que também hospeda os serviços do Briefly, outro produto do mesmo responsável, em tabelas separadas). Os e-mails de acesso são enviados pela Brevo. Os pagamentos são processados pela Asaas. O site é hospedado no GitHub Pages.',
       'Esses prestadores tratam os dados apenas para executar o serviço. Não vendemos dados pessoais a ninguém, em nenhuma hipótese.'
     ]},
-    { t: '4. Conexão com o Google Drive', ps: [
-      'Se você conectar o Google Drive, o aplicativo usa apenas a permissão restrita à pasta de dados do próprio aplicativo (escopo drive.appdata): ele grava um único arquivo de backup numa área reservada, invisível na navegação do seu Drive.',
-      'Com essa permissão o aplicativo não lê, não lista e não altera nenhum outro arquivo seu. O conteúdo desse backup não é enviado para nós. Você pode revogar o acesso quando quiser em myaccount.google.com/permissions.'
+    { t: '4. Cópias de segurança', ps: [
+      'O aplicativo não se conecta à sua conta Google nem a outro serviço de armazenamento. A cópia de segurança é um arquivo gerado no seu aparelho, que você salva onde quiser. O conteúdo desse arquivo não é enviado para nós.',
+      'Se você usou a conexão com o Google Drive de versões anteriores, ela foi desativada; você pode revogar o acesso antigo em myaccount.google.com/permissions.'
     ]},
     { t: '5. Por que tratamos esses dados', ps: [
       'Para executar o contrato de uso do aplicativo (entrada, plano e limite de aparelhos), para entender de forma anônima quais recursos são usados e assim melhorar o aplicativo, cumprir obrigações legais e fiscais ligadas aos pagamentos, e por interesse legítimo em manter o serviço seguro e funcionando. Comunicação de novidades só com o seu consentimento, que pode ser retirado a qualquer momento.'
@@ -81,7 +81,7 @@ const PRIVACIDADE = {
     ]},
     { t: '7. Quanto tempo guardamos', ps: [
       'Dados de conta enquanto ela existir. Após a exclusão, removemos em até 30 dias, exceto o que a lei obriga a manter por prazo maior, como registros de pagamento.',
-      'O backup no seu Drive e os dados no seu aparelho são seus: apagar é você, quando quiser.'
+      'As cópias que você guardou e os dados no seu aparelho são seus: apagar é você, quando quiser.'
     ]},
     { t: '8. Notificações', ps: [
       'Os avisos de evento, tarefa, orçamento e validade do plano são gerados no próprio aparelho e só aparecem se você autorizar as notificações. Nada disso passa por servidor nosso, e você desliga cada tipo separadamente dentro do aplicativo.'
@@ -94,7 +94,7 @@ const PRIVACIDADE = {
       'O aplicativo não é destinado a menores de 18 anos e não coletamos intencionalmente dados de crianças. Se você cadastrar convidados menores de idade num evento, esse tratamento é de sua responsabilidade como controlador.'
     ]},
     { t: '11. Excluir sua conta', ps: [
-      'Escreva para ' + LEGAL_CONTATO + ' com o assunto "exclusão de conta" a partir do e-mail cadastrado. Os dados do aparelho e do seu Drive você apaga pelo próprio navegador e pela sua conta Google.'
+      'Escreva para ' + LEGAL_CONTATO + ' com o assunto "exclusão de conta" a partir do e-mail cadastrado. Os dados do aparelho você apaga pelo próprio navegador.'
     ]}
   ]
 };

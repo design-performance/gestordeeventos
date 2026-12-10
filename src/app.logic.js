@@ -4,7 +4,7 @@
 // Editável aqui; monte os HTMLs publicados com: python3 tools/build.py
 // =====================================================================
 
-const VERSAO = 'v20 · 10 dez 2026';
+const VERSAO = 'v21 · 10 dez 2026';
 
 /*@@LEGAL@@*/
 
@@ -106,10 +106,7 @@ const PREF_KEY = 'gestor-eventos-avisos';
 const NOTIF_KEY = 'gestor-eventos-enviados';
 const MARCA_KEY = 'gestor-eventos-marca';
 const RELOGIO_KEY = 'gestor-eventos-relogio';
-const DRIVE_FILE = 'gestor-eventos.json';
-const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
 const API = 'https://restless-cherry-a5e5prabriefly-api.joandersantos.workers.dev';
-const GOOGLE_CLIENT = '196265378127-uj00e2kn5hagtuua79e6jnt76vqp75k4.apps.googleusercontent.com';
 
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
@@ -119,7 +116,7 @@ function lsJson(k, padrao) { try { const v = JSON.parse(lsGet(k) || 'null'); ret
 let _uidN = 0;
 function novoUid() { _uidN++; return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + _uidN; }
 
-// Normaliza qualquer evento vindo do aparelho, do Drive, de backup ou de versões antigas.
+// Normaliza qualquer evento vindo do aparelho, de backup ou de versões antigas.
 // Devolve null quando não dá para aproveitar (sem data válida).
 function normEvento(e) {
   if (!e || typeof e !== 'object' || Array.isArray(e)) return null;
@@ -173,7 +170,7 @@ function normDados(d) {
   if (d.removidos && typeof d.removidos === 'object') Object.keys(d.removidos).forEach(k => { const t = +d.removidos[k]; if (t > corte) removidos[k] = t; });
   return { events, blocked, removidos, ignorados };
 }
-// Junta duas cópias (aparelho e Drive) sem perder nada: por evento, vale a versão mais recente;
+// Junta duas cópias (aparelho e backup) sem perder nada: por evento, vale a versão mais recente;
 // exclusões viajam como "removidos".
 function mesclar(a, b) {
   const removidos = Object.assign({}, a.removidos || {});
@@ -303,7 +300,7 @@ const TOUR = [
   { sel: '[data-tour="cards"]', t: 'Edite direto no card', d: 'Toque no evento e o card vira formulário ali mesmo: tipo, local, cliente, convidados, valor e gastos.' },
   { sel: '[data-tour="cards"]', t: 'Lance os gastos', d: 'Dentro do card, some buffet, estrutura, som e o que vier. Pode digitar do jeito brasileiro: 18.000,00.' },
   { sel: '[data-tour="tabs"]', t: 'O painel é o retrato do mês', d: 'Receita prevista, custo, margem e a comparação com o mês ou ano que você escolher.' },
-  { sel: '[data-tour="mais"]', t: 'Conta, backup e ajuda', d: 'Em Mais ficam sua conta, o backup no Google Drive, o relatório em PDF, os avisos e o contato com o suporte.' }
+  { sel: '[data-tour="mais"]', t: 'Conta, backup e ajuda', d: 'Em Mais ficam sua conta, o backup da agenda, o relatório em PDF, os avisos e o contato com o suporte.' }
 ];
 
 class Component extends DCLogic {
@@ -324,8 +321,8 @@ class Component extends DCLogic {
       paywall: null,
       drag: null, dragPos: { x: 0, y: 0 },
       toast: '', toastUndo: false,
-      dados: false, drive: 'off', driveFileId: null,
-      salvo: d ? 'Salvo neste aparelho' : 'Ainda sem alterações',
+      dados: false, lembreteFechado: false,
+      salvo: '',
       relatTipo: 'mes', relatMes: { y: n.getFullYear(), m: n.getMonth() }, relatAno: n.getFullYear(),
       tour: null, tourRect: null
     };
@@ -350,8 +347,7 @@ class Component extends DCLogic {
       }
     } catch (e) {}
     setTimeout(() => this.uso('app_aberto'), 2500);
-    this._online = () => this.religar();
-    window.addEventListener('online', this._online);
+    lsDel('gestor-eventos-drive'); lsDel('gestor-eventos-drive-ass'); // backup no Drive saiu na v21
     this._vis = () => {
       if (document.visibilityState === 'visible') { this.revalidarSeVelho(); this.forceUpdate(); }
       else this.salvarAgora();
@@ -362,14 +358,12 @@ class Component extends DCLogic {
     window.addEventListener('pagehide', this._hide);
     this._kd = e => this.tecla(e);
     document.addEventListener('keydown', this._kd);
-    setTimeout(() => this.religar(), 600);
     setTimeout(() => this.agendar(), 2500);
     this._notifTimer = setInterval(() => { this.agendar(); this.forceUpdate(); }, 600000);
     this._revalTimer = setInterval(() => this.revalidar(), 1800000);
     this.posRender();
   }
   componentWillUnmount() {
-    window.removeEventListener('online', this._online);
     document.removeEventListener('visibilitychange', this._vis);
     window.removeEventListener('focus', this._vis);
     window.removeEventListener('pagehide', this._hide);
@@ -464,16 +458,9 @@ class Component extends DCLogic {
     this._st = null;
     const ok = lsSet(LS_KEY, JSON.stringify(this.dadosAtuais()));
     const txt = ok ? 'Salvo neste aparelho' : 'Não foi possível salvar: memória do navegador cheia. Baixe um backup.';
-    if (this.state.salvo !== txt && !(ok && /Drive/.test(this.state.salvo) && this.state.drive === 'on')) this.setState({ salvo: txt });
-    clearTimeout(this._dt);
-    if (this.state.drive === 'on') this._dt = setTimeout(() => this.pushDrive(), 2000);
-    else this.conferirSujo();
+    if (!ok && this.state.salvo !== txt) this.setState({ salvo: txt });
   }
-  assinatura() { return JSON.stringify([this.state.events, this.state.blocked, this.state.removidos]); }
-  conferirSujo() {
-    const sujo = !!lsGet('gestor-eventos-drive') && this.assinatura() !== lsGet('gestor-eventos-drive-ass');
-    if (sujo !== !!this.state.driveSujo) this.setState({ driveSujo: sujo });
-  }
+  assinatura() { return JSON.stringify([this.state.events.filter(e => e.uid !== 'exemplo-casamento'), this.state.blocked, this.state.removidos]); }
   // marca o evento como alterado agora (para a sincronização saber qual versão vale)
   mexer(id, fn) {
     const agora = Date.now();
@@ -831,104 +818,28 @@ class Component extends DCLogic {
     this.setState({ relat: false, relatAviso: '' });
   }
 
-  // ================= Google Drive =================
-  async connectDrive(silencioso) {
-    const cid = this.props.googleClientId || GOOGLE_CLIENT;
-    if (!navigator.onLine) { this.setState({ drive: 'offline' }); return; }
-    if (!silencioso) this.setState({ drive: 'conectando' });
-    try {
-      await loadScript('https://accounts.google.com/gsi/client');
-      const client = window.google.accounts.oauth2.initTokenClient({
-        client_id: cid, scope: DRIVE_SCOPE,
-        callback: resp => {
-          if (!resp || !resp.access_token) { this.setState({ drive: silencioso ? 'expirou' : 'erro' }); return; }
-          const oa = window.google.accounts.oauth2;
-          if (oa.hasGrantedAllScopes && !oa.hasGrantedAllScopes(resp, DRIVE_SCOPE)) {
-            this.setState({ drive: 'semperm', salvo: 'O Google não liberou o acesso ao Drive' });
-            if (!silencioso) this.aviso('Faltou marcar a permissão do Drive na tela do Google. Toque em Conectar de novo e deixe a caixa marcada.', null, 8000);
-            return;
-          }
-          this._token = resp.access_token;
-          this._tokenExp = Date.now() + ((+resp.expires_in || 3600) * 1000);
-          lsSet('gestor-eventos-drive', '1');
-          this.setState({ drive: 'on' });
-          this.pullDrive();
-        },
-        error_callback: () => this.setState({ drive: silencioso ? 'expirou' : 'erro' })
-      });
-      client.requestAccessToken(silencioso ? { prompt: '' } : {});
-    } catch (e) { this.setState({ drive: silencioso ? 'expirou' : 'erro' }); }
-  }
-  religar() {
-    if (lsGet('gestor-eventos-drive') && this.state.drive !== 'on' && navigator.onLine && this.state.screen === 'app') this.connectDrive(true);
-  }
-  tokenOk() { return this._token && Date.now() < (this._tokenExp || 0) - 60000; }
-  async driveFetch(url, opts) {
-    if (!this.tokenOk()) { const e = new Error('token'); e.token = true; throw e; }
-    const o = opts || {};
-    o.headers = Object.assign({ Authorization: 'Bearer ' + this._token }, o.headers || {});
-    const r = await fetch(url, o);
-    if (r.status === 401) { const e = new Error('token'); e.token = true; throw e; }
-    if (r.status === 403) {
-      let motivo = ''; try { const j = await r.json(); motivo = ((j.error && j.error.errors && j.error.errors[0]) || {}).reason || ''; } catch (x) {}
-      const e = new Error('drive 403 ' + motivo);
-      if (/insufficient|forbidden|authError/i.test(motivo) || !motivo) { e.perm = true; }
-      throw e;
-    }
-    if (!r.ok) throw new Error('drive ' + r.status);
-    return r;
-  }
-  falhaDrive(e) {
-    if (e && e.token) this.setState({ drive: 'expirou', salvo: 'Backup no Drive pausado: toque em Reconectar' });
-    else if (e && e.perm) this.setState({ drive: 'semperm', salvo: 'O Google não liberou o acesso ao Drive' });
-    else this.setState({ drive: 'erro', salvo: 'Salvo neste aparelho (o Drive não respondeu)' });
-  }
-  async pullDrive() {
-    try {
-      const q = await this.driveFetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,name)');
-      const j = await q.json();
-      const hit = (j.files || []).find(x => x.name === DRIVE_FILE);
-      if (!hit) { this.setState({ salvo: 'Conectado — primeiro backup a caminho' }); this.pushDrive(); return; }
-      const c = await this.driveFetch('https://www.googleapis.com/drive/v3/files/' + hit.id + '?alt=media');
-      const remoto = normDados(await c.json());
-      if (remoto) {
-        const junto = mesclar({ events: this.state.events, blocked: this.state.blocked, removidos: this.state.removidos }, remoto);
-        this.setState({ events: junto.events, blocked: junto.blocked, removidos: junto.removidos, driveFileId: hit.id, salvo: 'Agenda sincronizada com o seu Drive' }, () => this.pushDrive());
-      } else {
-        this.setState({ driveFileId: hit.id }, () => this.pushDrive());
-      }
-    } catch (e) { this.falhaDrive(e); }
-  }
-  async pushDrive() {
-    if (this.state.drive !== 'on') return;
-    if (!this._usoDrive) { this._usoDrive = true; this.uso('backup_drive'); }
-    const body = JSON.stringify(this.dadosAtuais());
-    try {
-      let id = this.state.driveFileId;
-      if (!id) {
-        const form = new FormData();
-        form.append('metadata', new Blob([JSON.stringify({ name: DRIVE_FILE, parents: ['appDataFolder'] })], { type: 'application/json' }));
-        form.append('file', new Blob([body], { type: 'application/json' }));
-        const r = await this.driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', body: form });
-        id = (await r.json()).id;
-        this.setState({ driveFileId: id });
-      } else {
-        await this.driveFetch('https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
-      }
-      const h = new Date();
-      lsSet('gestor-eventos-drive-ass', this.assinatura());
-      this.setState({ driveSujo: false, salvo: 'Salvo no aparelho e no seu Drive às ' + pad2(h.getHours()) + ':' + pad2(h.getMinutes()) });
-    } catch (e) { this.falhaDrive(e); }
-  }
-  baixarBackup() {
+  // ================= backup (arquivo) =================
+  diasSemBackup() { const t = +lsGet('gestor-eventos-ultimo-backup') || 0; return t ? Math.floor((Date.now() - t) / 86400000) : null; }
+  async baixarBackup() {
+    const nome = 'gestor-eventos-backup-' + hoje() + '.json';
     const blob = new Blob([JSON.stringify(this.dadosAtuais(), null, 2)], { type: 'application/json' });
+    const marcar = (txt) => { lsSet('gestor-eventos-ultimo-backup', String(Date.now())); lsSet('gestor-eventos-backup-ass', this.assinatura()); this.setState({ salvo: txt, lembreteFechado: true }); this.aviso(txt); };
+    // No celular, abre o menu de compartilhar: dá para salvar em Arquivos, Drive, WhatsApp ou e-mail.
+    try {
+      const toque = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const arq = typeof File === 'function' ? new File([blob], nome, { type: 'application/json' }) : null;
+      if (toque && arq && navigator.canShare && navigator.canShare({ files: [arq] })) {
+        await navigator.share({ files: [arq], title: 'Backup do Gestor de Eventos' });
+        marcar('Backup guardado');
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'gestor-eventos-backup-' + hoje() + '.json';
+    a.download = nome;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    lsSet('gestor-eventos-ultimo-backup', String(Date.now()));
-    this.setState({ salvo: 'Backup baixado' });
+    marcar('Backup baixado');
   }
   importarIcs(file) {
     if (!file) return;
@@ -980,7 +891,7 @@ class Component extends DCLogic {
       if (!d) { this.setState({ dados: false }); this.aviso('Esse arquivo não é um backup do Gestor de Eventos.'); return; }
       const antes = { events: this.state.events, blocked: this.state.blocked, removidos: this.state.removidos };
       const agora = Date.now();
-      // o backup restaurado vira a versão mais nova (para o Drive não "desfazer" a restauração)
+      // o backup restaurado vira a versão mais nova
       const evs = d.events.map(e => Object.assign({}, e, { upd: agora }));
       this.setState({ events: evs, blocked: d.blocked, removidos: {}, dados: false });
       this.aviso('Agenda restaurada: ' + plural(evs.length, 'evento') + (d.ignorados ? ' (' + d.ignorados + ' itens inválidos ignorados)' : '') + '.', () => this.setState(antes), 15000);
@@ -1149,7 +1060,7 @@ class Component extends DCLogic {
     if (proprios < 1) return;
     // quem já tem muitos eventos (restaurou backup) não precisa do convite de "primeiro evento"
     if (proprios > 5) lsSet('gestor-eventos-avisou-backup', '1');
-    if (this.state.drive !== 'on' && !lsGet('gestor-eventos-avisou-backup') && !lsGet('gestor-eventos-ultimo-backup')) {
+    if (!lsGet('gestor-eventos-avisou-backup') && !lsGet('gestor-eventos-ultimo-backup')) {
       lsSet('gestor-eventos-avisou-backup', '1');
       setTimeout(() => this.setState({ convite: true }), 500);
     } else if (this.permissao() === 'default' && !lsGet('gestor-eventos-avisou-notif')) {
@@ -1624,7 +1535,11 @@ class Component extends DCLogic {
     const tr = S.tourRect || { top: 120, left: 16, h: 200, w: 340, rh: 800 };
     const embaixo = tr.top + tr.h + 230 < tr.rh;
 
-    const nuvemCor = S.drive === 'on' ? 'var(--success-500)' : (S.drive === 'erro' || S.drive === 'expirou' || S.drive === 'semperm' || S.drive === 'offline' ? 'var(--danger-500)' : 'var(--gray-500)');
+    const proprios = S.events.filter(e => e.uid !== 'exemplo-casamento').length;
+    const diasBk = this.diasSemBackup();
+    const mudouDesdeBk = proprios > 0 && this.assinatura() !== lsGet('gestor-eventos-backup-ass');
+    const bkTexto = diasBk == null ? 'Nenhum backup guardado ainda' : 'Último backup: ' + (diasBk === 0 ? 'hoje' : diasBk === 1 ? 'ontem' : 'há ' + diasBk + ' dias');
+    const nuvemCor = diasBk != null && diasBk <= 14 ? 'var(--success-500)' : (proprios ? 'var(--warning-500, #b7791f)' : 'var(--gray-500)');
     const acc = this.props.accent || '#12a594';
     const accPadrao = acc.toLowerCase() === '#12a594';
     const precoAnual = this.props.precoAnual || 'R$ 29', precoMensal = this.props.precoMensal || 'R$ 39,99';
@@ -1636,11 +1551,13 @@ class Component extends DCLogic {
     return Object.assign({
       versao: VERSAO,
       accentStyle: accPadrao ? '' : '--accent-500: ' + acc + '; --accent-600: color-mix(in srgb, ' + acc + ' 80%, black); --accent-700: color-mix(in srgb, ' + acc + ' 65%, black); --accent-300: color-mix(in srgb, ' + acc + ' 60%, white); --accent-100: color-mix(in srgb, ' + acc + ' 25%, white); --accent-25: color-mix(in srgb, ' + acc + ' 8%, white);',
-      salvoTexto: S.salvo,
+      salvoTexto: S.salvo && /não foi possível/i.test(S.salvo) ? S.salvo : bkTexto,
       nuvemColor: nuvemCor,
       nuvemAria: 'Seus dados e backup: ' + S.salvo,
-      backupPausado: (S.drive === 'expirou' || S.drive === 'semperm') && !!S.driveSujo && S.screen === 'app',
-      onReconectar: () => this.connectDrive(),
+      lembreteBackup: S.screen === 'app' && S.tab === 'agenda' && !S.lembreteFechado && mudouDesdeBk && proprios >= 3 && (diasBk == null || diasBk > 14),
+      lembreteTexto: diasBk == null ? 'Guarde uma cópia da sua agenda. Se trocar de celular, é só restaurar.' : 'Seu último backup foi há ' + diasBk + ' dias. Que tal guardar uma cópia nova?',
+      onLembreteBackup: () => this.baixarBackup(),
+      onFecharLembrete: () => this.setState({ lembreteFechado: true }),
       // tour
       tourOn: !!passo,
       tour: passo ? {
@@ -1663,7 +1580,6 @@ class Component extends DCLogic {
       // convites
       conviteAberto: !!S.convite,
       onFecharConvite: () => this.setState({ convite: false }),
-      onConviteDrive: () => { this.setState({ convite: false }); this.connectDrive(); },
       onConviteBackup: () => { this.setState({ convite: false }); this.baixarBackup(); },
       conviteNotifAberto: !!S.conviteNotif,
       onFecharConviteNotif: () => this.setState({ conviteNotif: false }),
@@ -1732,16 +1648,6 @@ class Component extends DCLogic {
       onBaixarBackup: () => this.baixarBackup(),
       onEscolherArquivo: e => { this.restaurarBackup(e.target.files && e.target.files[0]); e.target.value = ''; },
       onEscolherIcs: e => { this.importarIcs(e.target.files && e.target.files[0]); e.target.value = ''; },
-      driveTitulo: S.drive === 'on' ? 'Google Drive conectado' : (S.drive === 'expirou' ? 'Backup no Drive pausado' : S.drive === 'semperm' ? 'Falta liberar o Drive' : 'Backup no Google Drive'),
-      driveSub: S.drive === 'on'
-        ? 'Cada alteração é copiada para uma área reservada do app na sua conta Google, invisível na navegação do Drive. Trocou de aparelho? Entre com o mesmo e-mail, conecte o mesmo Google e a agenda volta.'
-        : S.drive === 'semperm' ? 'Na tela do Google, deixe marcada a caixa que permite ao Gestor guardar a cópia no seu Drive. Sem ela o Google bloqueia o backup.'
-        : (S.drive === 'expirou' ? 'O Google pede para confirmar o acesso de tempos em tempos. Toque em Reconectar: o que mudou no aparelho é juntado com o que já está no Drive, sem apagar nada.'
-          : (S.drive === 'offline' ? 'Você está sem internet. A agenda continua salvando aqui no aparelho; conecte o Drive quando a conexão voltar.'
-            : (S.drive === 'erro' ? 'Não conseguimos falar com o Google. Pode ser bloqueador de anúncios, rede da empresa ou internet instável. Enquanto isso, use "Baixar backup".'
-              : 'Seus dados ficam no aparelho e, se você quiser, numa cópia no seu Drive — não em servidor nosso.'))),
-      driveBtnLabel: S.drive === 'on' ? 'Fazer backup agora' : (S.drive === 'conectando' ? 'Conectando...' : (S.drive === 'expirou' ? 'Reconectar o Google Drive' : S.drive === 'semperm' ? 'Conectar de novo' : (S.drive === 'erro' ? 'Tentar de novo' : 'Conectar com o Google'))),
-      onDriveBtn: () => (this.state.drive === 'on' ? (this.tokenOk() ? this.pushDrive() : this.connectDrive()) : this.connectDrive()),
       temConta: !!cs,
       contaEmail: cs ? cs.email : '',
       contaPlano: contaPlanoTxt,
@@ -1821,6 +1727,7 @@ class Component extends DCLogic {
       headline: S.tab === 'dash' ? (isAno ? 'Ano ' + S.cmpAY : labA) : (S.mode === 'ano' ? String(S.y) : MONTHS[S.m] + ' ' + S.y),
       tabAgenda: S.tab === 'agenda', tabDash: S.tab === 'dash',
       showMonth: S.tab === 'agenda' && S.mode === 'mes',
+      modoAtual: S.mode,
       showYear: S.tab === 'agenda' && S.mode === 'ano',
       showCards: S.tab === 'agenda' && S.mode !== 'ano',
       modes,

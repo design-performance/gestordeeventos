@@ -91,7 +91,7 @@ class Component extends DCLogic {
         { n: '6', t: 'Relatório em PDF', d: 'Do evento ou do período, com o nome da sua produtora no cabeçalho, pronto para mandar ao cliente.' }
       ],
       seguranca: [
-        { t: 'Não pedimos acesso aos seus arquivos do Drive — só a uma área reservada do app' },
+        { t: 'Sem acesso ao seu Google, e-mail ou contatos: o app só pede o seu e-mail para entrar' },
         { t: 'Funciona sem internet: no meio do evento, sem sinal, continua tudo' },
         { t: 'Você baixa um backup em arquivo quando quiser' },
         { t: 'Parou de usar? Seus dados continuam com você: o backup segue disponível' }
@@ -123,14 +123,14 @@ class Component extends DCLogic {
       ],
       faq: [
         { p: 'Preciso instalar algo da loja de aplicativos?', r: 'Não. Abre no navegador do celular e, se você quiser, instala na tela de início com um toque — daí funciona como qualquer aplicativo, inclusive sem internet.' },
-        { p: 'Onde ficam os dados dos meus clientes e convidados?', r: 'No seu aparelho e, se você autorizar, numa área reservada do app dentro do seu Google Drive. Não mantemos servidor com essas informações.' },
-        { p: 'E se eu trocar de celular?', r: 'Entre com o mesmo e-mail no aparelho novo e conecte o mesmo Google Drive: a agenda volta inteira. Também dá para baixar um arquivo de backup e restaurar quando quiser.' },
+        { p: 'Onde ficam os dados dos meus clientes e convidados?', r: 'No seu aparelho. Não mantemos servidor com essas informações, e a cópia de segurança é um arquivo que fica com você.' },
+        { p: 'E se eu trocar de celular?', r: 'Em Mais, toque em Guardar cópia da agenda e salve o arquivo onde preferir (Arquivos, Drive, WhatsApp ou e-mail). No aparelho novo, entre com o mesmo e-mail e toque em Restaurar uma cópia: a agenda volta inteira.' },
         { p: 'É grátis mesmo?', r: 'É. O Gestor está em fase aberta: tudo liberado, sem cartão e sem prazo para acabar. Você só entra com o e-mail.' },
-        { p: 'E se um dia virar pago?', r: 'Você será avisado com antecedência. A agenda que você já cadastrou continua sua, no aparelho e no seu Google Drive, e o backup segue funcionando.' },
+        { p: 'E se um dia virar pago?', r: 'Você será avisado com antecedência. A agenda que você já cadastrou continua sua, no aparelho, e o backup segue funcionando.' },
         { p: 'Serve para qualquer tipo de evento?', r: 'Sim. Já vem com casamento, corporativo, show, feira, evento interno, workshop e outros — e o tipo é só uma cor e um rótulo, então você usa como quiser.' },
         { p: 'Funciona sem internet?', r: 'Funciona. No meio do evento, sem sinal, você cadastra, edita e lança gastos normalmente. Quando a conexão volta, o backup sobe sozinho.' },
         { p: 'Consigo importar minha planilha atual?', r: 'Planilha ainda não — mas a sua agenda sim. Exporte do Google Agenda, Outlook ou iPhone e importe o arquivo: os compromissos viram eventos, e você completa orçamento e gastos depois.' },
-        { p: 'Se eu parar de usar, perco meus dados?', r: 'Não. A agenda fica no seu aparelho, o botão de backup continua funcionando e o arquivo no seu Google Drive é seu.' }
+        { p: 'Se eu parar de usar, perco meus dados?', r: 'Não. A agenda fica no seu aparelho, o botão de backup continua funcionando e a cópia que você guardou é sua.' }
       ]
     };
   }

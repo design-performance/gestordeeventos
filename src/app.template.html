@@ -638,6 +638,15 @@
     [data-day] { height: 40px !important; }
   }
 
+  /* Seletores (Mês/Semana/Ano/Lista e Mês/Ano do painel): trilho único, estilo segmentado */
+  [data-seg] { background: var(--gray-100); border-radius: 999px; padding: 4px !important; gap: 2px !important; margin-bottom: 12px; }
+  [data-seg] > button { border-color: transparent !important; min-height: 38px !important; transition: background 160ms, color 160ms, box-shadow 160ms !important; }
+  [data-seg] > button[aria-pressed="false"] { background: transparent !important; }
+  [data-seg] > button[aria-pressed="false"]:hover { background: rgba(255,255,255,.7) !important; }
+  [data-seg] > button[aria-pressed="true"] { box-shadow: 0 1px 2px rgba(14,13,12,.18); }
+  [data-day] { transition: transform 120ms, box-shadow 160ms; }
+  @media (hover: hover) { [data-day]:hover { box-shadow: 0 4px 14px -6px rgba(14,13,12,.25); } }
+
   /* Tablet e desktop */
   @media (min-width: 760px) {
     [data-root] { max-width: none !important; width: 100% !important; }
@@ -660,6 +669,14 @@
     [data-topo] { padding-left: 40px !important; padding-right: 40px !important; }
     [data-dash-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     [data-root] [data-chip] { font-size: 10.5px !important; height: 18px !important; }
+    /* Semana, Ano e Lista ocupam a largura toda (só o Mês divide com a lista do dia) */
+    [data-agenda-grid]:not([data-modo="mes"]) { display: block !important; }
+    [data-agenda-grid]:not([data-modo="mes"]) [data-cards] { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important; max-height: none; overflow: visible; }
+  }
+  @media (min-width: 760px) {
+    [data-seg] { display: inline-flex !important; width: auto; }
+    [data-seg] > button { flex: 0 0 auto !important; padding-left: 26px !important; padding-right: 26px !important; }
+    [data-dash-grid] > [data-seg] { justify-self: start; }
   }
   /* Entrada: no desktop vira duas colunas */
   @media (min-width: 900px) {
@@ -723,10 +740,11 @@
 
   <main data-main="1" data-scroll="1" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 20px 150px;">
 
-    <sc-if value="{{ backupPausado }}">
-      <div role="status" style="margin: 0 0 10px; padding: 10px 10px 10px 15px; border-radius: 16px; background: var(--gray-100); color: var(--gray-800); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-        <span style="font-size: 13px; font-weight: 600; line-height: 1.35;">Tem alteração salva só neste aparelho. Toque para copiar para o seu Drive.</span>
-        <button sc-camel-on-click="{{ onReconectar }}" style="flex: none; border: none; border-radius: 999px; padding: 9px 14px; background: var(--gray-900); color: var(--gray-25); font-size: 12.5px; font-weight: 700; cursor: pointer;">Copiar agora</button>
+    <sc-if value="{{ lembreteBackup }}">
+      <div role="status" style="margin: 0 0 12px; padding: 12px 12px 12px 16px; border-radius: 18px; background: var(--accent-25); border: 1px solid var(--accent-100); color: var(--accent-900); display: flex; align-items: center; gap: 10px;">
+        <span style="flex: 1; font-size: 13px; font-weight: 600; line-height: 1.4; text-wrap: pretty;">{{ lembreteTexto }}</span>
+        <button sc-camel-on-click="{{ onLembreteBackup }}" style="flex: none; border: none; border-radius: 999px; padding: 9px 14px; background: var(--gray-900); color: var(--gray-25); font-size: 12.5px; font-weight: 700; cursor: pointer;">Guardar</button>
+        <button sc-camel-on-click="{{ onFecharLembrete }}" aria-label="Agora não" style="flex: none; width: 32px; height: 32px; border: none; border-radius: 999px; background: none; color: var(--accent-900); font-size: 18px; line-height: 1; cursor: pointer;">×</button>
       </div>
     </sc-if>
 
@@ -738,14 +756,14 @@
     </sc-if>
 
     <sc-if value="{{ tabAgenda }}" hint-placeholder-val="{{ true }}">
-      <div data-modos="1" data-tour="modos" role="group" aria-label="Modo de visualização da agenda" style="display: flex; gap: 6px; padding: 2px 0 12px;">
+      <div data-modos="1" data-seg="1" data-tour="modos" role="group" aria-label="Modo de visualização da agenda" style="display: flex; gap: 6px; padding: 2px 0 12px;">
         <sc-for list="{{ modes }}" as="mo" hint-placeholder-count="4">
           <button sc-camel-on-click="{{ mo.onPick }}" aria-pressed="{{ mo.pressed }}" style="flex: 1; min-height: 40px; padding: 8px 0; border-radius: 999px; border: 1px solid {{ mo.bd }}; background: {{ mo.bg }}; color: {{ mo.fg }}; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 160ms;">{{ mo.label }}</button>
         </sc-for>
       </div>
     </sc-if>
 
-    <div data-agenda-grid="1">
+    <div data-agenda-grid="1" data-modo="{{ modoAtual }}">
       <sc-if value="{{ showMonth }}" hint-placeholder-val="{{ true }}">
         <div data-tour="cal">
           <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 6px;">
@@ -1048,7 +1066,7 @@
 
     <sc-if value="{{ tabDash }}">
       <div data-dash-grid="1" style="display: flex; flex-direction: column; gap: 14px;">
-        <div data-full="1" role="group" aria-label="Período do painel" style="display: flex; gap: 6px;">
+        <div data-full="1" data-seg="1" role="group" aria-label="Período do painel" style="display: flex; gap: 6px;">
           <sc-for list="{{ periods }}" as="p" hint-placeholder-count="2">
             <button sc-camel-on-click="{{ p.onPick }}" aria-pressed="{{ p.pressed }}" style="flex: 1; min-height: 40px; padding: 9px 0; border-radius: 999px; border: 1px solid {{ p.bd }}; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 13px; font-weight: 600; cursor: pointer;">{{ p.label }}</button>
           </sc-for>
@@ -1355,17 +1373,16 @@
         </sc-if>
 
         <section aria-label="Backup" style="margin-top: 14px;">
-          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em;">{{ driveTitulo }}</h3>
-          <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.55; margin-top: 6px; text-wrap: pretty;">{{ driveSub }}</div>
+          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em;">Backup da agenda</h3>
+          <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.55; margin-top: 6px; text-wrap: pretty;">Tudo fica salvo neste aparelho, automaticamente. Guarde uma cópia de vez em quando: se trocar de celular ou limpar o navegador, é só restaurar o arquivo.</div>
           <div role="status" style="display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 14px; border-radius: 999px; background: var(--gray-0); border: 1px solid var(--border-default);">
             <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{ nuvemColor }}; flex: none;"></span>
             <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: var(--gray-700);">{{ salvoTexto }}</span>
           </div>
-          <button sc-camel-on-click="{{ onDriveBtn }}" style="width: 100%; margin-top: 12px; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14px; font-weight: 700; cursor: pointer;">{{ driveBtnLabel }}</button>
+          <button sc-camel-on-click="{{ onBaixarBackup }}" style="width: 100%; margin-top: 12px; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14px; font-weight: 700; cursor: pointer;">Guardar cópia da agenda</button>
           <div style="display: flex; gap: 9px; margin-top: 10px;">
-            <button sc-camel-on-click="{{ onBaixarBackup }}" style="flex: 1; padding: 12px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer;">Baixar backup</button>
-            <label style="flex: 1; padding: 12px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: center; position: relative;">
-              Restaurar backup
+            <label style="flex: 1 1 100%; padding: 12px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: center; position: relative;">
+              Restaurar uma cópia
               <input type="file" accept=".json,application/json" sc-camel-on-change="{{ onEscolherArquivo }}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%;">
             </label>
           </div>
@@ -1417,10 +1434,9 @@
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600);">Evento salvo neste aparelho</span>
         </div>
         <h2 data-autofocus="1" sc-camel-tab-index="-1" style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; text-wrap: pretty; outline: none;">Guarde uma cópia da sua agenda</h2>
-        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 8px; text-wrap: pretty;">Hoje ela está guardada só neste aparelho. Conecte seu Google Drive e cada alteração vira backup na sua própria conta: trocou de aparelho, entra com o mesmo e-mail, conecta o mesmo Google e volta tudo.</div>
+        <div style="font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-top: 8px; text-wrap: pretty;">Ela fica salva neste aparelho. Guarde uma cópia em Arquivos, no WhatsApp ou no e-mail: se trocar de celular, é só restaurar.</div>
         <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 18px;">
-          <button sc-camel-on-click="{{ onConviteDrive }}" style="width: 100%; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14.5px; font-weight: 700; cursor: pointer;">Conectar meu Google Drive</button>
-          <button sc-camel-on-click="{{ onConviteBackup }}" style="width: 100%; padding: 13px 0; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--gray-0); color: var(--gray-700); font-size: 14px; font-weight: 600; cursor: pointer;">Só baixar um arquivo de backup</button>
+          <button sc-camel-on-click="{{ onConviteBackup }}" style="width: 100%; padding: 14px 0; border: none; border-radius: 999px; background: var(--gray-900); color: var(--gray-25); font-size: 14.5px; font-weight: 700; cursor: pointer;">Guardar cópia agora</button>
           <button sc-camel-on-click="{{ onFecharConvite }}" style="width: 100%; padding: 12px 0; border: none; background: none; color: var(--gray-700); font-size: 14px; cursor: pointer;">Depois</button>
         </div>
         <div style="font-size: 12.5px; color: var(--gray-600); line-height: 1.5; margin-top: 12px;">Você pode fazer isso quando quiser em Mais, na barra de baixo.</div>
@@ -1655,14 +1671,14 @@
             <svg aria-hidden="true" width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--accent-600)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <div>
               <div style="font-size: 15px; font-weight: 600; line-height: 1.35;">Sua agenda fica com você</div>
-              <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.5; margin-top: 2px; text-wrap: pretty;">Seus eventos ficam no seu aparelho e, se quiser, no seu Google Drive. Não em servidor nosso.</div>
+              <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.5; margin-top: 2px; text-wrap: pretty;">Seus eventos ficam no seu aparelho, não em servidor nosso.</div>
             </div>
           </li>
           <li style="display: flex; gap: 11px; align-items: flex-start;">
             <svg aria-hidden="true" width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--accent-600)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <div>
               <div style="font-size: 15px; font-weight: 600; line-height: 1.35;">Trocou de celular, nada se perde</div>
-              <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.5; margin-top: 2px; text-wrap: pretty;">Entre com o mesmo e-mail no aparelho novo e conecte o mesmo Google Drive: tudo volta.</div>
+              <div style="font-size: 13.5px; color: var(--gray-600); line-height: 1.5; margin-top: 2px; text-wrap: pretty;">Guarde uma cópia da agenda com um toque e restaure no aparelho novo: tudo volta.</div>
             </div>
           </li>
           <li style="display: flex; gap: 11px; align-items: flex-start;">
@@ -1712,7 +1728,7 @@
             <div style="margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--success-100); border: 1px solid var(--success-500); font-size: 14px; line-height: 1.55; color: var(--gray-900); text-wrap: pretty;">{{ linkMsg }}</div>
           </sc-if>
         </div>
-        <div style="font-size: 13px; color: var(--gray-600); line-height: 1.5; margin-top: 12px; text-wrap: pretty;">Sem senha: mandamos um link de acesso para o seu e-mail. O backup no Google Drive é opcional e fica em Mais, dentro do app.</div>
+        <div style="font-size: 13px; color: var(--gray-600); line-height: 1.5; margin-top: 12px; text-wrap: pretty;">Sem senha: mandamos um link de acesso para o seu e-mail. O backup da agenda fica em Mais, dentro do app.</div>
         <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--gray-600); margin-top: 16px;">{{ versao }}</div>
       </div>
     </div>

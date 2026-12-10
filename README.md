@@ -10,10 +10,10 @@ App (PWA) para quem produz eventos: agenda, valor fechado e gastos por evento, c
 
 ## Como funciona
 
-- **Dados do usuário ficam no aparelho** (localStorage), salvos automaticamente a cada alteração. Backup opcional no Google Drive do próprio usuário (pasta reservada do app, escopo `drive.appdata`), com junção automática entre aparelhos: por evento vale a versão mais recente e as exclusões viajam junto.
+- **Dados do usuário ficam no aparelho** (localStorage), salvos automaticamente a cada alteração. Backup em arquivo: "Guardar cópia da agenda" gera um `.json`; no celular abre o menu de compartilhar (salvar em Arquivos, Drive, WhatsApp ou e-mail) e no computador baixa o arquivo. "Restaurar uma cópia" lê esse arquivo. Não há mais conexão com o Google (saiu na v21).
 - **Conta e acesso** passam pelo Worker na Cloudflare (`ge-entrar`, `ge-login-token`, `ge-validate`): link mágico por e-mail, código pessoal `GE-XXXXXX`, limite de 3 aparelhos. Com `GE_GRATIS = true` no Worker, toda conta nova entra no plano `livre` (sem prazo) e contas antigas em `teste` são convertidas. O app só confia no que o servidor diz: não existe licença gerada no aparelho.
-- **Uso anônimo** (`ge-uso`): o app manda só o tipo de ação, sem e-mail nem dados de evento, e o Worker soma por dia na tabela `ge_uso` do D1. Tipos: `app_aberto` (1× por dia por aparelho), `evento_criado`, `painel_aberto`, `diad_aberto`, `relatorio`, `importou_agenda`, `backup_drive`. Limite de 120 chamadas por IP por hora.
-- **Backup no Drive:** o acesso do Google dura cerca de 1 hora e o navegador do celular bloqueia a renovação automática. Por isso o app só mostra a faixa "Tem alteração salva só neste aparelho" quando existe mudança ainda não copiada (comparando com a última cópia enviada), e avisa quando a permissão do Drive não foi marcada na tela do Google (estado `semperm`).
+- **Uso anônimo** (`ge-uso`): o app manda só o tipo de ação, sem e-mail nem dados de evento, e o Worker soma por dia na tabela `ge_uso` do D1. Tipos: `app_aberto` (1× por dia por aparelho), `evento_criado`, `painel_aberto`, `diad_aberto`, `relatorio`, `importou_agenda` (`backup_drive` ficou sem uso na v21). Limite de 120 chamadas por IP por hora.
+- **Lembrete de backup:** com 3 eventos ou mais, se nunca guardou cópia ou a última tem mais de 14 dias e algo mudou desde então, a agenda mostra uma faixa verde-clara com "Guardar" (pode fechar). Em Mais aparece "Último backup: hoje / há N dias".
 - **Pagamento** (desligado na fase gratuita): links do Asaas (anual e mensal) e webhook do Worker que libera o plano pelo e-mail do pagador. O código continua no app para quando houver planos pagos.
 - **Sem IA.** O Worker é compartilhado com o Briefly (que usa Gemini), mas nenhuma rota do Gestor chama IA.
 - **Instalável e offline:** `manifest.webmanifest` + `service-worker.js` (páginas: rede primeiro; resto: cache).
@@ -48,6 +48,8 @@ python3 -m http.server 8000      # abra http://localhost:8000/app.html
 O GitHub Pages publica a `main` (raiz) em alguns minutos. Quem já tem o app aberto pega a versão nova na próxima vez que abrir.
 
 ## Histórico
+
+- **v21 (10/12/2026)** — sai o backup no Google Drive (no celular o navegador bloqueava a renovação e o app pedia login do Google a cada abertura); entra "Guardar cópia da agenda" com menu de compartilhar no celular, lembrete discreto e "Último backup" em Mais. Seletores Mês/Semana/Ano/Lista e Mês/Ano em trilho segmentado; no desktop, Semana, Ano e Lista usam a largura toda. Landing, Termos e Privacidade sem menção ao Drive.
 
 - **v20 (10/12/2026)** — backup do Drive sem alarme falso (faixa neutra só com alteração pendente, aviso de permissão não marcada, 403 deixa de contar como acesso expirado); ícone da aba, cartão de compartilhamento e `<head>` com descrição em todas as páginas; CPF removido dos textos legais.
 - **v19 (09/12/2026)** — Gestor gratuito (fase aberta): plano `livre`, landing "De graça. De verdade.", FAQ "É grátis mesmo?", Termos com seção "Fase gratuita, planos e pagamento", contagem anônima de uso.
